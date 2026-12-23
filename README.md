@@ -52,6 +52,8 @@ Add Brewser as a connector (MCP) in Claude, Hermes or Pi:
 https://dogfood.95-216-0-105.sslip.io/mcp
 ```
 
+The endpoint asks for your access token: the owner key you were given when the instance was set up.
+
 Then open the page the agent is using, watch it work, and take over whenever you want.
 
 ---
