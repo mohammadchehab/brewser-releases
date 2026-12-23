@@ -26,7 +26,7 @@ Apple silicon, macOS 14 or later.
 Linux x64 with Docker. One command installs the latest release and starts it:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/mohammadchehab/brewser-releases/main/install.sh | sh
+curl -fsSL https://github.com/mohammadchehab/brewser-releases/releases/latest/download/install.sh | sh
 ```
 
 It prints an owner key once. Only its SHA-256 is stored. It keeps everything in `~/.brewser`,
