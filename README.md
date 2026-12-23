@@ -14,13 +14,8 @@ through the sites you're signed into. You see every step live, and you hold the 
 ### Mac app
 Apple silicon, macOS 14 or later.
 
-- **Homebrew** (from 0.1.2):
-  ```bash
-  brew tap mohammadchehab/brewser https://github.com/mohammadchehab/brewser-releases
-  brew install --cask brewser
-  ```
-- **Download** (from 0.1.2): the `Brewser-x.y.z-mac.zip` on the
-  [latest release](https://github.com/mohammadchehab/brewser-releases/releases/latest).
+- **Homebrew**: coming soon, needs a signed build.
+- **Download**: coming soon, needs a signed build.
 
 ### Self-host with Docker (from 0.1.2)
 Linux x64 with Docker. One command installs the latest release and starts it:
