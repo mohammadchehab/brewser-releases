@@ -19,7 +19,7 @@ Apple silicon, macOS 14 or later.
   brew tap mohammadchehab/brewser https://github.com/mohammadchehab/brewser-releases
   brew install --cask brewser
   ```
-- **Download** (from 0.1.2): the signed `Brewser-x.y.z-mac.zip` on the
+- **Download** (from 0.1.2): the `Brewser-x.y.z-mac.zip` on the
   [latest release](https://github.com/mohammadchehab/brewser-releases/releases/latest).
 
 ### Self-host with Docker (from 0.1.2)
