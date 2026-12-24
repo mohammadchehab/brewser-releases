@@ -1,3 +1,4 @@
+<!-- Edit README.tmpl, not README.md, then run ./render-readme.sh. The version is in VERSION. -->
 <p align="center">
   <img src="assets/mark.svg" width="72" alt="Brewser">
 </p>
@@ -51,12 +52,11 @@ with that release.
 
 ## Agent skills
 
-Skills that teach your agent how to drive Brewser live in
-[mohammadchehab/brewser-skills](https://github.com/mohammadchehab/brewser-skills). None are published yet. Once one
-is, this adds them to your agent:
+The Brewser skill teaches your agent how to drive Brewser. It is in
+[skills/brewser](https://github.com/mohammadchehab/brewser-releases/tree/main/skills/brewser). To add it to your agent:
 
 ```bash
-npx skills add mohammadchehab/brewser-skills
+npx skills add mohammadchehab/brewser-releases
 ```
 
 ---
