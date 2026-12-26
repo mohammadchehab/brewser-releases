@@ -24,6 +24,7 @@
 |---|---|
 | **Linux x64 tarball** | ✅ Available now, [v0.1.1](https://github.com/mohammadchehab/brewser-releases/releases/tag/v0.1.1) |
 | **Self-host with Docker** | Comes in v0.2.0, not released yet |
+| **Mac app** | In development |
 
 ### Linux tarball
 
