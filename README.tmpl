@@ -31,9 +31,6 @@ recipes and the bug tracker, and the browser's code is private. [LICENSE.md](LIC
 
 ## Self-host with Docker
 
-> **Coming with the next release, 0.2.0.** The command below does not work before then. To hear when it is out,
-> press **Watch**, then **Custom**, then **Releases**.
-
 You need Linux on x64 (not ARM) and Docker. The container may use up to 6 GB of memory and 2 CPU cores.
 
 ```bash
@@ -44,6 +41,21 @@ curl -fsSL https://github.com/mohammadchehab/brewser-releases/releases/latest/do
 2. Add `http://127.0.0.1:8080/mcp` to your agent. In Claude Code:
    `claude mcp add --transport http brewser http://127.0.0.1:8080/mcp`
 3. Open `http://127.0.0.1:8080/take-over` to watch, or to take over.
+
+<details>
+<summary>Prefer not to pipe a script to sh? The same container by hand</summary>
+
+```bash
+curl -fsSLO https://github.com/mohammadchehab/brewser-releases/releases/latest/download/seccomp-userns.json
+key=$(head -c 32 /dev/urandom | base64 | tr -d '\n=' | tr '+/' '-_'); echo "owner key: $key"
+docker run -d --name brewser --restart unless-stopped --shm-size 1g \
+  --security-opt seccomp=seccomp-userns.json \
+  -p 127.0.0.1:8080:8080 -p 127.0.0.1:50100-50109:50100-50109/udp \
+  -v brewser:/data -e BREWSER_OWNER_KEY_SHA256="$(printf %s "$key" | sha256sum | cut -d' ' -f1)" \
+  ghcr.io/mohammadchehab/brewser:latest
+```
+
+</details>
 
 **On a rented server,** everything listens on that server only, on purpose. To reach it from your phone or from
 Claude on the web, put an https proxy in front of port 8080 and run the installer again with
@@ -64,7 +76,8 @@ Then try a [recipe](recipes): a ready-made task you paste into your agent.
 - Some sites block automated browsers, or browsers on data-center addresses. Brewser does not get around that.
 - A page can try to trick an agent with hidden instructions. Sign in only to the accounts the task needs, and watch
   tasks that matter.
-- It is early software. {{VERSION}} is the current release, and it is a plain Linux download without the Docker setup.
+- It is early software. The current release is {{VERSION}}. To hear about new ones, press **Watch**, then **Custom**, then
+  **Releases**.
 
 ## Help make it better
 
@@ -78,13 +91,13 @@ Every release is on the [Releases page](https://github.com/mohammadchehab/brewse
 `SHA256SUMS` so you can check each file.
 
 <details>
-<summary>Download {{VERSION}} for Linux x64</summary>
+<summary>Download only the browser, {{VERSION}} for Linux x64</summary>
 
 ```bash
-curl -fsSLO https://github.com/mohammadchehab/brewser-releases/releases/download/{{VERSION}}/brewser-{{NUMBER}}-linux-x64.tar.gz
+curl -fsSLO https://github.com/mohammadchehab/brewser-releases/releases/download/{{VERSION}}/brewser-{{NUMBER}}-linux-x64.tar.xz
 curl -fsSLO https://github.com/mohammadchehab/brewser-releases/releases/download/{{VERSION}}/SHA256SUMS
 sha256sum -c --ignore-missing SHA256SUMS
-tar -xzf brewser-{{NUMBER}}-linux-x64.tar.gz
+tar -xJf brewser-{{NUMBER}}-linux-x64.tar.xz
 ```
 
 </details>

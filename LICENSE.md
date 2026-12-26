@@ -13,5 +13,8 @@ notices.
 **Third-party parts**, including Chromium, keep their own licences. Nothing here limits the rights those licences
 give you.
 
+These terms apply to every release published here, even where a notice inside a release says that no permission is
+given.
+
 Brewser is provided as it is, without a warranty of any kind. As far as the law allows, Brewser is not liable for
 damage that comes from using it.
