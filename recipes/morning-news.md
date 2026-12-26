@@ -16,4 +16,4 @@ Do not sign up for anything, and decline optional cookies.
 
 **Where it stops for you:** a sign-in or a bot check.
 
-**Tested with:** not tested yet on a self-hosted release.
+**Tested with:** not tested on a self-hosted release.

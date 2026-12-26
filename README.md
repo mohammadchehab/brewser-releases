@@ -77,7 +77,7 @@ Then try a [recipe](recipes): a ready-made task you paste into your agent.
 ## What to know before you install
 
 - Some sites block automated browsers, or browsers on data-center addresses. Brewser does not get around that.
-- "Continue with Google" and other sign-in popups do not work yet. Sign in with an email and password where you can.
+- "Continue with Google" and other sign-in popups do not work in v0.2.0. Sign in with an email and password where you can.
 - A page can try to trick an agent with hidden instructions. Sign in only to the accounts the task needs, and watch
   tasks that matter.
 - It is early software. The current release is v0.2.0. To hear about new ones, press **Watch**, then **Custom**, then
