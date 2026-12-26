@@ -48,6 +48,7 @@ releases, the agent skill, the recipes and the bug tracker. [LICENSE.md](LICENSE
 ## Run it yourself
 
 You need Linux on x64 (not ARM) and Docker. The container may use up to 6 GB of memory and 2 CPU cores.
+On a Windows PC, it runs in Ubuntu with Docker Desktop: follow [Run Brewser on Windows](guides/windows.md).
 A Mac app is in development.
 
 ```bash
