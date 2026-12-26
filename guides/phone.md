@@ -71,10 +71,13 @@ If you can't open the UDP ports, use a TURN server instead, set with `BREWSER_IC
 
 ## What has been tested
 
-We tested the parts separately, on test machines. A second machine with a phone-sized screen signed in and got live video,
+Tested on an iPhone over mobile data. That was on our own Brewser server, which wasn't set up with this guide.
+
+We tested the steps in this guide separately, on test machines. A second machine with a phone-sized screen signed in and got live video,
 both over a private Tailscale-style network and over https with a test certificate. Over the private network it also typed
 and handed back.
 
-We have not tested a real phone on a mobile network, Tailscale's own service (the `tailscale serve` line comes from its
-documentation), a real domain, or Claude on the web connecting to it. If a step fails for you, please
+We have not tested an Android phone, or sound and uploading a file from a real phone. We also have not tested Tailscale's
+own service (the `tailscale serve` line comes from its documentation), the own-domain steps with a real domain, or Claude
+on the web connecting to a Brewser set up this way. If a step fails for you, please
 [report it](https://github.com/mohammadchehab/brewser-releases/issues/new/choose).
