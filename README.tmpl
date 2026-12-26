@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  <a href="https://dogfood.95-216-0-105.sslip.io/">Website</a> ·
+  <a href="https://brewser.ai">Website</a> ·
   <a href="https://github.com/mohammadchehab/brewser-releases/releases/latest">Latest release</a> ·
   <a href="#agent-skills">Agent skills</a>
 </p>
