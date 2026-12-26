@@ -44,8 +44,7 @@ applying for jobs.
 - You sign in to a site once in Brewser, and the agent uses that session until the site ends it.
 - At a password, a code or a payment, the agent hands over to you. You do that step and hand back.
 - Your browser profile stays in a folder on your own server.
-- Each task gets its own window, called a Space. There is no limit on tasks, so you can run as many at once as your server
-  can hold.
+- Each task gets its own window, called a Space. v0.2.0 runs up to eight at once.
 
 Brewser is free to self-host, but it is **not open source**. The browser's code is private. This repository has the
 releases, the agent skill, the recipes and the bug tracker. [LICENSE.md](LICENSE.md) says what you may do with it.
@@ -106,6 +105,8 @@ Then try one of the [recipes](recipes). They are tasks you paste into your agent
 - "Continue with Google" and other sign-in popups don't work in v0.2.0. Sign in with an email and password where you can.
 - v0.2.0 accepts five new agent connections in a row, then one more every six minutes. If a new agent can't connect, wait
   six minutes or run `docker restart brewser`. Agents that are already connected keep their connection.
+- v0.2.0 takes eight agent connections at once, and each open Space uses one. When they're all in use, the next one fails
+  with an error that starts with "bridge socket i/o". Close a Space you don't need, then try again.
 - A page can try to trick an agent with hidden instructions. Sign in only to the accounts the task needs, and watch
   tasks that matter.
 - This is early software. The current release is v0.2.0. To get a notification when there is a new one, press **Watch**, then **Custom**, then
