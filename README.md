@@ -7,7 +7,8 @@
 
 <p align="center">
   <b>A browser for your AI agent, on your own server.</b><br>
-  Your agent does the clicking. You watch, and take over when a site asks for you.
+  Your agent reaches a sign-in and stops. You finish it on your phone, and it carries on.<br>
+  Free to self-host. Closed source.
 </p>
 
 <p align="center">
@@ -59,8 +60,9 @@ docker run -d --name brewser --restart unless-stopped --shm-size 1g \
 
 </details>
 
-**On a rented server,** the installer keeps everything private to that server. To reach Brewser from your phone or from
-Claude on the web, put an https proxy in front of port 8080 and use the container by hand, with these changes:
+**To use it from your phone or from Claude on the web,** you need more than the install above. By default Brewser listens
+only on the machine it runs on. Put an https proxy in front of port 8080 and use the container by hand, with these
+changes:
 
 - Add `-e BREWSER_URL=https://<your host>` and `-e BREWSER_PUBLIC_IP=<your server's IP>`.
 - Publish the video ports to the internet: `-p 50100-50109:50100-50109/udp`, and open them in your firewall.
