@@ -8,7 +8,7 @@
 <p align="center">
   <b>Brewser is a browser for AI agents that runs on your own server.</b><br>
   When a site asks for a password or a code, the agent stops and sends you a link. You do that part, and it continues.<br>
-  It's free to self-host. The code is private.
+  It's free to self-host.
 </p>
 
 <p align="center">
