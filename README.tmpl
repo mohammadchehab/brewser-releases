@@ -22,6 +22,22 @@
   <img src="assets/page.png" width="860" alt="An agent reading a news site in Brewser. The bar at the bottom names the task and has Take over and Stop buttons">
 </p>
 
+## Why I built it
+
+I couldn't trust my agents with a browser. I'd ask for something and they'd say yes. An hour later they'd come back with
+"we couldn't, because of this and that."
+
+When the agent used the browser on my own computer, it was slow, it clashed with the tabs I was opening, and it ate my
+memory. When I switched the computer off, the work died. Other times it started writing Playwright scripts, and it felt
+like it was trying to hack the site instead of just using it. Then someone changes a button, and you're fixing scripts.
+
+So I gave the agent a browser of its own, on a server. It clicks and types on the page, and it keeps going when my laptop
+is off. When it needs me, it sends me a link. I tap it, do my bit, and it carries on.
+
+Use it for whatever you do in a browser: running a business, social media accounts, following stocks, applying for jobs.
+
+## What you get
+
 - **Works with the agent you already use.** Claude, Codex, Hermes, or anything else that connects to an MCP server.
 - **Stays signed in.** Sign in to a site once in Brewser, and your agent uses that session until the site ends it.
 - **Stops for you.** At a password, a code or a payment, the agent hands over. You do that step and hand back.
