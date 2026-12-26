@@ -12,7 +12,7 @@
 
 <p align="center">
   <a href="https://brewser.ai">Website</a> ·
-  <a href="#self-host-with-docker">Self-host</a> ·
+  <a href="#run-it-yourself">Self-host</a> ·
   <a href="recipes">Recipes</a> ·
   <a href="https://github.com/mohammadchehab/brewser-releases/issues/new/choose">Report a bug</a>
 </p>
@@ -25,11 +25,12 @@
 - **Stays signed in.** Sign in to a site once in Brewser, and your agent uses that session until the site ends it.
 - **Stops for you.** At a password, a code or a payment, the agent hands over. You do that step and hand back.
 - **Runs on your machine.** Your browser profile stays in a folder on your own server.
+- **No task limit.** Each task gets its own window, called a Space. Run as many at once as your server can hold.
 
 Brewser is free to self-host. It is **not open source**: this repository holds the releases, the agent skill, the
 recipes and the bug tracker, and the browser's code is private. [LICENSE.md](LICENSE.md) says what you may do with it.
 
-## Self-host with Docker
+## Run it yourself
 
 You need Linux on x64 (not ARM) and Docker. The container may use up to 6 GB of memory and 2 CPU cores.
 
@@ -52,14 +53,16 @@ docker run -d --name brewser --restart unless-stopped --shm-size 1g \
   --security-opt seccomp=seccomp-userns.json \
   -p 127.0.0.1:8080:8080 -p 127.0.0.1:50100-50109:50100-50109/udp \
   -v brewser:/data -e BREWSER_OWNER_KEY_SHA256="$(printf %s "$key" | sha256sum | cut -d' ' -f1)" \
-  ghcr.io/mohammadchehab/brewser:latest
+  ghcr.io/mohammadchehab/brewser-releases:latest
 ```
 
 </details>
 
-**On a rented server,** everything listens on that server only, on purpose. To reach it from your phone or from
-Claude on the web, put an https proxy in front of port 8080 and run the installer again with
-`BREWSER_URL=https://<your host>`. The live picture also needs UDP ports 50100 to 50109 reachable, or a TURN server.
+**On a rented server,** the installer keeps everything private to that server. To reach Brewser from your phone or from
+Claude on the web, put an https proxy in front of port 8080 and use the container by hand, with these changes:
+
+- Add `-e BREWSER_URL=https://<your host>` and `-e BREWSER_PUBLIC_IP=<your server's IP>`.
+- Publish the video ports to the internet: `-p 50100-50109:50100-50109/udp`, and open them in your firewall.
 
 ## Teach your agent to use it
 
@@ -74,6 +77,7 @@ Then try a [recipe](recipes): a ready-made task you paste into your agent.
 ## What to know before you install
 
 - Some sites block automated browsers, or browsers on data-center addresses. Brewser does not get around that.
+- "Continue with Google" and other sign-in popups do not work yet. Sign in with an email and password where you can.
 - A page can try to trick an agent with hidden instructions. Sign in only to the accounts the task needs, and watch
   tasks that matter.
 - It is early software. The current release is v0.2.0. To hear about new ones, press **Watch**, then **Custom**, then

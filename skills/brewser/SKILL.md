@@ -17,7 +17,8 @@ The person adds Brewser's MCP server as a connector (Streamable HTTP, OAuth 2.1 
 OpenCode, Cursor, Gemini CLI or any MCP client:
 
 ```
-https://dogfood.95-216-0-105.sslip.io/mcp
+http://127.0.0.1:8080/mcp          self-hosted, on the same machine
+https://<their Brewser address>/mcp    anywhere else
 ```
 
 Signing in has two steps in the browser: the person enters their **owner key** (the access token they got when
@@ -34,8 +35,9 @@ their instance was set up), then names the agent and allows it to drive Brewser.
    has its own sign-ins, such as personal or work.
 2. **Open a Space.** `space_create` with `task` (what you are doing, at most 120 characters; the person sees it as
    the Space's name and in the bar) and, optionally, `profile` (an id from `profile_list`; omit it for the profile
-   the person is looking at). It returns a `space_id`. There is one Space per sign-in at a time, and the person's
-   plan caps how many run at once. At the cap it refuses: ask the person to release one first.
+   the person is looking at). It returns a `space_id`. There is one Space per sign-in at a time. Self-hosted Brewser
+   has no limit on how many run at once; on a hosted plan there is a cap, and at the cap it refuses: ask the person
+   to release one first.
 3. **Show it in the chat.** Call `view_open` with the `space_id` right after `space_create`, on every task, before
    any `page_` tool. It refreshes by itself, so once per Space is enough. It is view only.
 4. **Work on the page.** Every `page_`, `run_` and `space_release` call names the `space_id`. `space_list` lists
