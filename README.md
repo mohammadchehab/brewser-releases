@@ -19,7 +19,7 @@
 </p>
 
 <p align="center">
-  <img src="assets/page.png" width="860" alt="An agent reading a news site in Brewser. The bar at the bottom names the task and has Take over and Stop buttons">
+  <img src="assets/agent.png" width="860" alt="An agent reading a news site in Brewser. The bar at the bottom names the task and has Take over and Stop buttons">
 </p>
 
 ## Why I built it
