@@ -41,7 +41,7 @@ Install the Tailscale app, sign in with the same account, and open the address s
 ## Good to know
 
 - **Claude on the web can't use this address,** because it is private. The agent has to run on a device in your Tailscale network, such as Claude Code on your laptop. For Claude on the web, [use your own domain](#use-your-own-domain-instead).
-- The connector address changes too: use `https://<your host>/mcp`.
+- The connector address changes too. Connect your agent again at the new address, `https://<your host>/mcp`, and give it a new name.
 - Running `install.sh` again to upgrade puts Brewser back on 127.0.0.1. Run step 2 again afterwards.
 - Use `tailscale serve`, never `tailscale funnel`: Funnel puts the page on the public internet.
 - Turning on HTTPS lists the machine's name in a public certificate log. Rename the machine first if its name says too much.

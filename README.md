@@ -76,6 +76,9 @@ docker run -d --name brewser --restart unless-stopped --shm-size 1g \
 
 </details>
 
+If the container keeps restarting, check whether Docker itself runs inside a container. That can block the browser's
+sandbox. Normal Docker on Ubuntu is fine.
+
 **To use it from your phone,** you need more than the install above. By default Brewser listens only on the machine it runs
 on. [Use Brewser from your phone](guides/phone.md) connects the two over Tailscale, so nothing is opened to the internet.
 
