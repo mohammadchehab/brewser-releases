@@ -23,8 +23,7 @@
 | | Status |
 |---|---|
 | **Linux x64 tarball** | ✅ Available now, [v0.1.1](https://github.com/mohammadchehab/brewser-releases/releases/tag/v0.1.1) |
-| **Self-host with Docker** | 🔜 Next release |
-| **Mac app** (Homebrew and download) | 🔜 Next release |
+| **Self-host with Docker** | Comes in v0.2.0, not released yet |
 
 ### Linux tarball
 
@@ -35,18 +34,9 @@ sha256sum -c --ignore-missing SHA256SUMS
 tar -xzf brewser-0.1.1-linux-x64.tar.gz
 ```
 
-### Mac app (next release)
+### Self-host with Docker (v0.2.0)
 
-From the next release, the signed Mac app installs with Homebrew:
-
-```bash
-brew tap mohammadchehab/brewser https://github.com/mohammadchehab/brewser-releases && brew install --cask brewser
-```
-
-### Self-host with Docker (next release)
-
-From the next release, one line runs Brewser on your own Linux x64 machine with Docker. It is published
-with that release.
+v0.2.0 is not released yet. It adds a one-line install that runs Brewser on your own Linux x64 machine with Docker.
 
 ---
 
