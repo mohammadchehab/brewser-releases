@@ -66,6 +66,7 @@ changes:
 
 - Add `-e BREWSER_URL=https://<your host>` and `-e BREWSER_PUBLIC_IP=<your server's IP>`.
 - Publish the video ports to the internet: `-p 50100-50109:50100-50109/udp`, and open them in your firewall.
+  If you can't open them, use a TURN server instead, set with `BREWSER_ICE_SERVERS`.
 
 ## Teach your agent to use it
 
