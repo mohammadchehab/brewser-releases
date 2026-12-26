@@ -18,10 +18,6 @@
   <a href="https://github.com/mohammadchehab/brewser-releases/issues/new/choose">Report a bug</a>
 </p>
 
-<p align="center">
-  <img src="assets/agent.png" width="860" alt="An agent reading a news site in Brewser. The bar at the bottom names the task and has Take over and Stop buttons">
-</p>
-
 ## Why I built it
 
 I'd ask an agent to do something on a site and it would tell me yes. An hour later it would come back with "oh, well, we
