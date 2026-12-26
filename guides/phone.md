@@ -1,6 +1,6 @@
 # Use Brewser from your phone
 
-Your phone reaches Brewser over [Tailscale](https://tailscale.com), a private network between your own devices. Nothing is opened to the internet, and the page still asks for your owner key.
+This guide uses [Tailscale](https://tailscale.com), which makes a private network between your own devices. Nothing is opened to the internet, and the page still asks for your owner key.
 
 [Install Brewser](../README.md#run-it-yourself) first. Then, on the same machine:
 
@@ -40,17 +40,15 @@ Install the Tailscale app, sign in with the same account, and open the address s
 
 ## Good to know
 
-- **Claude on the web can't use this address,** because it is private. The agent has to run on a device in your Tailscale network, such as Claude Code on your laptop. For Claude on the web, [use your own domain](#use-your-own-domain-instead).
+- Claude on the web can't use this address, because it is private. The agent has to run on a device in your Tailscale network, for example Claude Code on your laptop. For Claude on the web, [use your own domain](#use-your-own-domain-instead).
 - The connector address changes too. Connect your agent again at the new address, `https://<your host>/mcp`, and give it a new name.
 - Running `install.sh` again to upgrade puts Brewser back on 127.0.0.1. Run step 2 again afterwards.
-- Use `tailscale serve`, never `tailscale funnel`: Funnel puts the page on the public internet.
-- Turning on HTTPS lists the machine's name in a public certificate log. Rename the machine first if its name says too much.
+- Don't use `tailscale funnel` in place of `tailscale serve`. Funnel puts the page on the public internet.
+- Turning on HTTPS lists the machine's name in a public certificate log. If you don't want people to see that name, rename the machine first.
 
 ## Use your own domain instead
 
-This is the way for Claude on the web, because it needs a public address.
-
-This needs a server with a public IP and a domain name that points to it. The sign-in page is then on the public internet. Everything behind it still needs your owner key, a random 256-bit key.
+Do this if you want to use Claude on the web, which needs a public address. You need a server with a public IP and a domain name that points to it. The sign-in page will be on the public internet. Everything behind it still needs your owner key, which is a random 256-bit key.
 
 Allow TCP ports 80 and 443 and UDP ports 50100-50109 in your server provider's firewall. Then do step 2 above with these three changes, and skip step 1:
 
@@ -60,22 +58,23 @@ ip=203.0.113.10                 # your server's public IP, instead of the tailsc
 #   in docker run:  -p 50100-50109:50100-50109/udp   instead of   -p "$ip:50100-50109:50100-50109/udp"
 ```
 
-And put https in front:
+Then put https in front:
 
 ```bash
 docker run -d --name brewser-https --restart unless-stopped --network host -v brewser-https:/data \
   caddy:2 caddy reverse-proxy --from "$host" --to 127.0.0.1:8080
 ```
 
-Don't publish port 8080 itself: it has no https.
+Don't publish port 8080 itself, because it has no https.
 
 If you can't open the UDP ports, use a TURN server instead, set with `BREWSER_ICE_SERVERS`.
 
 ## What has been tested
 
-The pieces were tested separately, on test machines. A second machine at phone size signed in, got live video, typed and
-handed back, both over a private Tailscale-style network and over https with a test certificate.
+We tested the parts separately, on test machines. A second machine with a phone-sized screen signed in and got live video,
+both over a private Tailscale-style network and over https with a test certificate. Over the private network it also typed
+and handed back.
 
-Not tested: a real phone on a mobile network, Tailscale's own service (the `tailscale serve` line follows its
-documentation), a real domain, and Claude on the web connecting to it. If a step fails for you, please
+We have not tested a real phone on a mobile network, Tailscale's own service (the `tailscale serve` line comes from its
+documentation), a real domain, or Claude on the web connecting to it. If a step fails for you, please
 [report it](https://github.com/mohammadchehab/brewser-releases/issues/new/choose).

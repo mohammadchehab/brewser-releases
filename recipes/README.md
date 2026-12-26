@@ -1,7 +1,7 @@
 # Recipes
 
-Tasks you can paste into an agent that is connected to Brewser. Have one that works for you?
-[Share it](../CONTRIBUTING.md#share-a-recipe).
+These are tasks you can paste into an agent that is connected to Brewser. If you have one that works for you, please
+[share it](../CONTRIBUTING.md#share-a-recipe).
 
 | Recipe | What you get |
 | --- | --- |
