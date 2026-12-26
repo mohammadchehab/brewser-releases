@@ -17,7 +17,7 @@ The person adds Brewser's MCP server as a connector (Streamable HTTP, OAuth 2.1 
 OpenCode, Cursor, Gemini CLI or any MCP client:
 
 ```
-https://dogfood.95-216-0-105.sslip.io/mcp
+https://<their Brewser address>/mcp
 ```
 
 Signing in has two steps in the browser: the person enters their **owner key** (the access token they got when
