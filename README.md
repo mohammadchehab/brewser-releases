@@ -6,27 +6,79 @@
 <h1 align="center">Brewser</h1>
 
 <p align="center">
-  <b>Your agent drives your browser. You stay in control.</b><br>
-  Claude, Codex, or any agent that connects MCP servers drives it for you, signed in as you.
+  <b>A browser for your AI agent, on your own server.</b><br>
+  Your agent does the clicking. You watch, and take over when a site asks for you.
 </p>
 
 <p align="center">
-  <a href="https://dogfood.95-216-0-105.sslip.io/">Website</a> ·
-  <a href="https://github.com/mohammadchehab/brewser-releases/releases/latest">Latest release</a> ·
-  <a href="#agent-skills">Agent skills</a>
+  <a href="https://brewser.ai">Website</a> ·
+  <a href="#self-host-with-docker">Self-host</a> ·
+  <a href="recipes">Recipes</a> ·
+  <a href="https://github.com/mohammadchehab/brewser-releases/issues/new/choose">Report a bug</a>
 </p>
 
----
+<p align="center">
+  <img src="assets/page.png" width="860" alt="An agent reading a news site in Brewser. The bar at the bottom names the task and has Take over and Stop buttons">
+</p>
 
-## Get Brewser
+- **Works with the agent you already use.** Claude, Codex, Hermes, or anything else that connects to an MCP server.
+- **Stays signed in.** Sign in to a site once in Brewser, and your agent uses that session until the site ends it.
+- **Stops for you.** At a password, a code or a payment, the agent hands over. You do that step and hand back.
+- **Runs on your machine.** Your browser profile stays in a folder on your own server.
 
-| | Status |
-|---|---|
-| **Linux x64 tarball** | ✅ Available now, [v0.1.1](https://github.com/mohammadchehab/brewser-releases/releases/tag/v0.1.1) |
-| **Self-host with Docker** | 🔜 Next release |
-| **Mac app** (Homebrew and download) | 🔜 Next release |
+Brewser is free to self-host. It is **not open source**: this repository holds the releases, the agent skill, the
+recipes and the bug tracker, and the browser's code is private. [LICENSE.md](LICENSE.md) says what you may do with it.
 
-### Linux tarball
+## Self-host with Docker
+
+> **Coming with the next release, 0.2.0.** The command below does not work before then. To hear when it is out,
+> press **Watch**, then **Custom**, then **Releases**.
+
+You need Linux on x64 (not ARM) and Docker. The container may use up to 6 GB of memory and 2 CPU cores.
+
+```bash
+curl -fsSL https://github.com/mohammadchehab/brewser-releases/releases/latest/download/install.sh | sh
+```
+
+1. Save the owner key it prints. It is shown once.
+2. Add `http://127.0.0.1:8080/mcp` to your agent. In Claude Code:
+   `claude mcp add --transport http brewser http://127.0.0.1:8080/mcp`
+3. Open `http://127.0.0.1:8080/take-over` to watch, or to take over.
+
+**On a rented server,** everything listens on that server only, on purpose. To reach it from your phone or from
+Claude on the web, put an https proxy in front of port 8080 and run the installer again with
+`BREWSER_URL=https://<your host>`. The live picture also needs UDP ports 50100 to 50109 reachable, or a TURN server.
+
+## Teach your agent to use it
+
+The Brewser skill tells your agent how to open a window, work on a page and hand over to you:
+
+```bash
+npx skills add mohammadchehab/brewser-releases
+```
+
+Then try a [recipe](recipes): a ready-made task you paste into your agent.
+
+## What to know before you install
+
+- Some sites block automated browsers, or browsers on data-center addresses. Brewser does not get around that.
+- A page can try to trick an agent with hidden instructions. Sign in only to the accounts the task needs, and watch
+  tasks that matter.
+- It is early software. v0.1.1 is the current release, and it is a plain Linux download without the Docker setup.
+
+## Help make it better
+
+[Report a bug](https://github.com/mohammadchehab/brewser-releases/issues/new/choose), share a recipe, or write a setup
+guide for your server. [CONTRIBUTING.md](CONTRIBUTING.md) says how. If Brewser is useful to you, a star helps other
+people find it.
+
+## Releases
+
+Every release is on the [Releases page](https://github.com/mohammadchehab/brewser-releases/releases), with
+`SHA256SUMS` so you can check each file.
+
+<details>
+<summary>Download v0.1.1 for Linux x64</summary>
 
 ```bash
 curl -fsSLO https://github.com/mohammadchehab/brewser-releases/releases/download/v0.1.1/brewser-0.1.1-linux-x64.tar.gz
@@ -35,34 +87,6 @@ sha256sum -c --ignore-missing SHA256SUMS
 tar -xzf brewser-0.1.1-linux-x64.tar.gz
 ```
 
-### Mac app (next release)
+</details>
 
-From the next release, the signed Mac app installs with Homebrew:
-
-```bash
-brew tap mohammadchehab/brewser https://github.com/mohammadchehab/brewser-releases && brew install --cask brewser
-```
-
-### Self-host with Docker (next release)
-
-From the next release, one line runs Brewser on your own Linux x64 machine with Docker. It is published
-with that release.
-
----
-
-## Agent skills
-
-The Brewser skill teaches your agent how to drive Brewser. It is in
-[skills/brewser](https://github.com/mohammadchehab/brewser-releases/tree/main/skills/brewser). To add it to your agent:
-
-```bash
-npx skills add mohammadchehab/brewser-releases
-```
-
----
-
-## Releases
-
-Every release is published on the [Releases page](https://github.com/mohammadchehab/brewser-releases/releases), with `SHA256SUMS` so you can check every file.
-
-<sub>© 2026 Brewser. This repository holds releases only, no source code.</sub>
+<sub>© 2026 Brewser. Built on Chromium.</sub>
