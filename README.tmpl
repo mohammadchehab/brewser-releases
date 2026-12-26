@@ -33,6 +33,7 @@ recipes and the bug tracker, and the browser's code is private. [LICENSE.md](LIC
 ## Run it yourself
 
 You need Linux on x64 (not ARM) and Docker. The container may use up to 6 GB of memory and 2 CPU cores.
+A Mac app is in development.
 
 ```bash
 curl -fsSL https://github.com/mohammadchehab/brewser-releases/releases/latest/download/install.sh | sh
