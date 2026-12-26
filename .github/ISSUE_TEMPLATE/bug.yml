@@ -1,0 +1,44 @@
+name: Something is broken
+description: Installing Brewser, connecting an agent, or using it
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Please leave out passwords, your owner key and private pages.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to make it happen again
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Brewser version
+      placeholder: 0.2.0
+    validations:
+      required: true
+  - type: input
+    id: machine
+    attributes:
+      label: Where it runs
+      placeholder: Ubuntu 24.04, x64, 8 GB memory, rented server
+    validations:
+      required: true
+  - type: input
+    id: agent
+    attributes:
+      label: Which agent drives it
+      placeholder: Claude Code, Hermes, Codex
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: The end of `docker logs brewser`. Check it for private details first.
+      render: text

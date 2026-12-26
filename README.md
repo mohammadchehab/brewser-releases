@@ -6,54 +6,105 @@
 <h1 align="center">Brewser</h1>
 
 <p align="center">
-  <b>Your agent drives your browser. You stay in control.</b><br>
-  Claude, Codex, or any agent that connects MCP servers drives it for you, signed in as you.
+  <b>A browser for your AI agent, on your own server.</b><br>
+  Your agent does the clicking. You watch, and take over when a site asks for you.
 </p>
 
 <p align="center">
-  <a href="https://dogfood.95-216-0-105.sslip.io/">Website</a> ·
-  <a href="https://github.com/mohammadchehab/brewser-releases/releases/latest">Latest release</a> ·
-  <a href="#agent-skills">Agent skills</a>
+  <a href="https://brewser.ai">Website</a> ·
+  <a href="#run-it-yourself">Self-host</a> ·
+  <a href="recipes">Recipes</a> ·
+  <a href="https://github.com/mohammadchehab/brewser-releases/issues/new/choose">Report a bug</a>
 </p>
 
----
+<p align="center">
+  <img src="assets/page.png" width="860" alt="An agent reading a news site in Brewser. The bar at the bottom names the task and has Take over and Stop buttons">
+</p>
 
-## Get Brewser
+- **Works with the agent you already use.** Claude, Codex, Hermes, or anything else that connects to an MCP server.
+- **Stays signed in.** Sign in to a site once in Brewser, and your agent uses that session until the site ends it.
+- **Stops for you.** At a password, a code or a payment, the agent hands over. You do that step and hand back.
+- **Runs on your machine.** Your browser profile stays in a folder on your own server.
+- **No task limit.** Each task gets its own window, called a Space. Run as many at once as your server can hold.
 
-| | Status |
-|---|---|
-| **Linux x64 tarball** | ✅ Available now, [v0.1.1](https://github.com/mohammadchehab/brewser-releases/releases/tag/v0.1.1) |
-| **Self-host with Docker** | Comes in v0.2.0, not released yet |
-| **Mac app** | In development |
+Brewser is free to self-host. It is **not open source**: this repository holds the releases, the agent skill, the
+recipes and the bug tracker, and the browser's code is private. [LICENSE.md](LICENSE.md) says what you may do with it.
 
-### Linux tarball
+## Run it yourself
+
+You need Linux on x64 (not ARM) and Docker. The container may use up to 6 GB of memory and 2 CPU cores.
+A Mac app is in development.
 
 ```bash
-curl -fsSLO https://github.com/mohammadchehab/brewser-releases/releases/download/v0.1.1/brewser-0.1.1-linux-x64.tar.gz
-curl -fsSLO https://github.com/mohammadchehab/brewser-releases/releases/download/v0.1.1/SHA256SUMS
-sha256sum -c --ignore-missing SHA256SUMS
-tar -xzf brewser-0.1.1-linux-x64.tar.gz
+curl -fsSL https://github.com/mohammadchehab/brewser-releases/releases/latest/download/install.sh | sh
 ```
 
-### Self-host with Docker (v0.2.0)
+1. Save the owner key it prints. It is shown once.
+2. Add `http://127.0.0.1:8080/mcp` to your agent. In Claude Code:
+   `claude mcp add --transport http brewser http://127.0.0.1:8080/mcp`
+3. Open `http://127.0.0.1:8080/take-over` to watch, or to take over.
 
-v0.2.0 is not released yet. It adds a one-line install that runs Brewser on your own Linux x64 machine with Docker.
+<details>
+<summary>Prefer not to pipe a script to sh? The same container by hand</summary>
 
----
+```bash
+curl -fsSLO https://github.com/mohammadchehab/brewser-releases/releases/latest/download/seccomp-userns.json
+key=$(head -c 32 /dev/urandom | base64 | tr -d '\n=' | tr '+/' '-_'); echo "owner key: $key"
+docker run -d --name brewser --restart unless-stopped --shm-size 1g \
+  --security-opt seccomp=seccomp-userns.json \
+  -p 127.0.0.1:8080:8080 -p 127.0.0.1:50100-50109:50100-50109/udp \
+  -v brewser:/data -e BREWSER_OWNER_KEY_SHA256="$(printf %s "$key" | sha256sum | cut -d' ' -f1)" \
+  ghcr.io/mohammadchehab/brewser-releases:latest
+```
 
-## Agent skills
+</details>
 
-The Brewser skill teaches your agent how to drive Brewser. It is in
-[skills/brewser](https://github.com/mohammadchehab/brewser-releases/tree/main/skills/brewser). To add it to your agent:
+**On a rented server,** the installer keeps everything private to that server. To reach Brewser from your phone or from
+Claude on the web, put an https proxy in front of port 8080 and use the container by hand, with these changes:
+
+- Add `-e BREWSER_URL=https://<your host>` and `-e BREWSER_PUBLIC_IP=<your server's IP>`.
+- Publish the video ports to the internet: `-p 50100-50109:50100-50109/udp`, and open them in your firewall.
+
+## Teach your agent to use it
+
+The Brewser skill tells your agent how to open a window, work on a page and hand over to you:
 
 ```bash
 npx skills add mohammadchehab/brewser-releases
 ```
 
----
+Then try a [recipe](recipes): a ready-made task you paste into your agent.
+
+## What to know before you install
+
+- Some sites block automated browsers, or browsers on data-center addresses. Brewser does not get around that.
+- "Continue with Google" and other sign-in popups do not work in v0.2.0. Sign in with an email and password where you can.
+- A page can try to trick an agent with hidden instructions. Sign in only to the accounts the task needs, and watch
+  tasks that matter.
+- It is early software. The current release is v0.2.0. To hear about new ones, press **Watch**, then **Custom**, then
+  **Releases**.
+
+## Help make it better
+
+[Report a bug](https://github.com/mohammadchehab/brewser-releases/issues/new/choose), share a recipe, or write a setup
+guide for your server. [CONTRIBUTING.md](CONTRIBUTING.md) says how. If Brewser is useful to you, a star helps other
+people find it.
 
 ## Releases
 
-Every release is published on the [Releases page](https://github.com/mohammadchehab/brewser-releases/releases), with `SHA256SUMS` so you can check every file.
+Every release is on the [Releases page](https://github.com/mohammadchehab/brewser-releases/releases), with
+`SHA256SUMS` so you can check each file.
 
-<sub>© 2026 Brewser. This repository holds releases only, no source code.</sub>
+<details>
+<summary>Download only the browser, v0.2.0 for Linux x64</summary>
+
+```bash
+curl -fsSLO https://github.com/mohammadchehab/brewser-releases/releases/download/v0.2.0/brewser-0.2.0-linux-x64.tar.xz
+curl -fsSLO https://github.com/mohammadchehab/brewser-releases/releases/download/v0.2.0/SHA256SUMS
+sha256sum -c --ignore-missing SHA256SUMS
+tar -xJf brewser-0.2.0-linux-x64.tar.xz
+```
+
+</details>
+
+<sub>© 2026 Brewser. Built on Chromium.</sub>
