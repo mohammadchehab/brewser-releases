@@ -60,9 +60,11 @@ docker run -d --name brewser --restart unless-stopped --shm-size 1g \
 
 </details>
 
-**To use it from your phone or from Claude on the web,** you need more than the install above. By default Brewser listens
-only on the machine it runs on. Put an https proxy in front of port 8080 and use the container by hand, with these
-changes:
+**To use it from your phone,** you need more than the install above. By default Brewser listens only on the machine it runs
+on. [Use Brewser from your phone](guides/phone.md) connects the two over Tailscale, so nothing is opened to the internet.
+
+**To use it from Claude on the web,** Brewser needs a public address. Put an https proxy in front of port 8080 and use the
+container by hand, with these changes:
 
 - Add `-e BREWSER_URL=https://<your host>` and `-e BREWSER_PUBLIC_IP=<your server's IP>`.
 - Publish the video ports to the internet: `-p 50100-50109:50100-50109/udp`, and open them in your firewall.
