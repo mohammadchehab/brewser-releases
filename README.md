@@ -94,8 +94,9 @@ curl -fsSL https://github.com/mohammadchehab/brewser-releases/releases/latest/do
 3. Open `http://127.0.0.1:8080/take-over` to watch the agent or take over from it.
 
 If it works for you, please star this repository so other people can find it. Our hosted version isn't open yet. You can
-[ask us to tell you when it opens](https://brewser.ai/request-access). Asking is free, with no
-card and no commitment.
+[ask us to tell you when it opens](https://brewser.ai/request-access). Asking is free, with no card
+and no commitment. The first 10 people to sign up get their first month of Personal free when it opens, then it's $12 a
+month.
 
 <details>
 <summary>Start the same container by hand, without piping a script to sh</summary>
