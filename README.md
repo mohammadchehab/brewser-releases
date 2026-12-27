@@ -8,7 +8,7 @@
 <p align="center">
   <b>Brewser is a browser for AI agents that runs on your own server.</b><br>
   When a site asks for a password or a code, the agent stops and sends you a link. You do that part, and it continues.<br>
-  It's free to self-host.
+  It's free to self-host. Your sign-ins and your browsing history stay on your server, and none of it is sent to us.
 </p>
 
 <p align="center">
@@ -47,8 +47,19 @@ accounts, following stocks, applying for jobs.
   [Python script](https://brewser.dev/scripts) and cron do it without an agent.
 - You sign in to a site once in Brewser, and the agent uses that session until the site ends it.
 - At a password, a code or a payment, the agent hands over to you. You do that step and hand back.
-- Your browser profile stays in a folder on your own server.
 - Each task gets its own window, called a Space. v0.2.0 runs up to eight at once.
+
+## Privacy
+
+- Your browser profile, with your sign-ins and your history, stays in a folder on your own server. We can't see it, and we
+  can't see which sites you visit.
+- When a site asks for a password, you take over and type it into the browser yourself. It doesn't go through your agent, and
+  it isn't sent to us.
+- The pages your agent reads go to the company behind that agent, such as Anthropic or OpenAI. Their terms say what they do
+  with them.
+- When you open the live view, a Google server helps set up the connection, so Google can see your IP address. That server
+  doesn't get your sites, your passwords or the picture. Like many browsers, Brewser also contacts Google by itself, for
+  example to check for dangerous sites and to recognise sign-in forms.
 
 ## If you use Playwright MCP or Ego Lite
 
@@ -81,6 +92,11 @@ curl -fsSL https://github.com/mohammadchehab/brewser-releases/releases/latest/do
 2. Add `http://127.0.0.1:8080/mcp` to your agent. In Claude Code:
    `claude mcp add --transport http brewser http://127.0.0.1:8080/mcp`
 3. Open `http://127.0.0.1:8080/take-over` to watch the agent or take over from it.
+
+If it works for you, please star this repository so other people can find it. Our hosted version isn't open yet. You can
+[ask us to tell you when it opens](https://brewser.ai/request-access). Asking is free, with no card
+and no commitment. The first 10 people to sign up get their first month of Personal free when it opens, then it's $12 a
+month.
 
 <details>
 <summary>Start the same container by hand, without piping a script to sh</summary>
@@ -134,8 +150,7 @@ Then try one of the [recipes](recipes). They are tasks you paste into your agent
 ## Help make it better
 
 You can [report a bug](https://github.com/mohammadchehab/brewser-releases/issues/new/choose), share a recipe, or write a
-setup guide for your server. [CONTRIBUTING.md](CONTRIBUTING.md) explains how. If you like Brewser, please star the
-repository so other people can find it.
+setup guide for your server. [CONTRIBUTING.md](CONTRIBUTING.md) explains how.
 
 ## Releases
 
