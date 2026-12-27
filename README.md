@@ -58,8 +58,7 @@ accounts, following stocks, applying for jobs.
 - The pages your agent reads go to the company behind that agent, such as Anthropic or OpenAI. Their terms say what they do
   with them.
 - When you open the live view, a Google server helps set up the connection, so Google can see your IP address. That server
-  doesn't get your sites, your passwords or the picture. Like many browsers, Brewser also contacts Google by itself, for
-  example to check for dangerous sites and to recognise sign-in forms.
+  doesn't get your sites, your passwords or the picture. Like many browsers, Brewser also contacts Google by itself, for example when it starts and when it sees a sign-in form.
 
 ## If you use Playwright MCP or Ego Lite
 
