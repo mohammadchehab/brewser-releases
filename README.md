@@ -15,7 +15,7 @@
   <a href="https://brewser.ai">Website</a> ·
   <a href="#run-it-yourself">Self-host</a> ·
   <a href="recipes">Recipes</a> ·
-  <a href="https://brewser.dev">Guides</a> ·
+  <a href="https://brewser.dev">Developers</a> ·
   <a href="https://brewser.ai/compare">Compare</a> ·
   <a href="https://github.com/mohammadchehab/brewser-releases/issues/new/choose">Report a bug</a>
 </p>
