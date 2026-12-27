@@ -75,8 +75,8 @@ where each one is better:
 
 ## Licence
 
-Brewser is free to self-host, but it is **not open source**. The browser's code is private. This repository has the
-releases, the agent skill, the recipes and the bug tracker. [LICENSE.md](LICENSE.md) says what you may do with it.
+Brewser is free to self-host, for yourself or at work. You may not sell it or offer it to others as a hosted service.
+The full terms are in [LICENSE.md](LICENSE.md).
 
 ## Run it yourself
 
