@@ -1,7 +1,6 @@
 # Help make Brewser better
 
-Brewser's code is private, so you can't send code changes. You can report bugs, share recipes and write setup guides,
-all in this repository.
+You can report bugs, share recipes and write setup guides, all in this repository.
 
 ## Report a bug
 
