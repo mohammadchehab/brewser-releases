@@ -37,12 +37,14 @@ back and update the scripts.
 So I built Brewser. The agent's browser runs on a server, so I can switch my laptop off and it keeps working. It clicks and
 types on the page like I would. When it needs me it sends me a link, I tap on it, I do my bit, and it continues.
 
-You can use it for anything you'd do in a browser: running your business or your social media accounts, following stocks,
-applying for jobs.
+You can use it for anything you'd do in a browser: collecting data from sites, running your business or your social media
+accounts, following stocks, applying for jobs.
 
 ## What it does
 
 - It works with Claude, Codex, Hermes, or anything else that connects to an MCP server.
+- It can scrape. Ask your agent for a table and it reads the pages for you, also on sites where you're signed in. For the same job every morning, a short
+  [Python script](https://brewser.dev/scripts) and cron do it without an agent.
 - You sign in to a site once in Brewser, and the agent uses that session until the site ends it.
 - At a password, a code or a payment, the agent hands over to you. You do that step and hand back.
 - Your browser profile stays in a folder on your own server.
@@ -58,6 +60,7 @@ where each one is better:
 - [Brewser vs Playwright MCP](https://brewser.ai/blog/brewser-vs-playwright)
 - [Brewser vs Ego Lite](https://brewser.ai/blog/brewser-vs-ego-lite)
 - [Ego Lite on Linux](https://brewser.ai/blog/ego-lite-linux)
+- [Brewser vs Browse AI](https://brewser.ai/blog/brewser-vs-browse-ai)
 
 ## Licence
 
