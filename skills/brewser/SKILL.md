@@ -9,11 +9,9 @@ Brewser is a browser your agent drives while the person watches. Each task runs 
 window) with the person's sign-ins. A bar shows who is in control, with **Take over** and **Stop**, and only the
 person can press them.
 
-Every tool name and rule below is what Brewser's MCP server tells an agent about its own tools.
-
 ## Connect
 
-The person adds Brewser's MCP server as a connector (Streamable HTTP, OAuth 2.1 with PKCE) in Claude, Hermes, Pi,
+The person adds Brewser's MCP server as a connector (Streamable HTTP) in Claude, Hermes, Pi,
 OpenCode, Cursor, Gemini CLI or any MCP client:
 
 ```
@@ -37,7 +35,7 @@ their instance was set up), then names the agent and allows it to drive Brewser.
    the Space's name and in the bar) and, optionally, `profile` (an id from `profile_list`; omit it for the profile
    the person is looking at). It returns a `space_id`. There is one Space per sign-in at a time. Self-hosted
    v0.2.0 takes eight agent connections at once and each open Space uses one; when they are all in use, calls fail
-   with "bridge socket i/o". A hosted plan has its own cap. Either way, release a Space of yours that you no longer
+   with a connection error. A hosted plan has its own cap. Either way, release a Space of yours that you no longer
    need, or ask the person to.
 3. **Show it in the chat.** Call `view_open` with the `space_id` right after `space_create`, on every task, before
    any `page_` tool. It refreshes by itself, so once per Space is enough. It is view only.
