@@ -10,7 +10,7 @@ notices.
 
 **The recipes, guides and agent skill** in this repository may be used, changed and shared by anyone.
 
-**Third-party parts**, including Chromium, keep their own licences. Nothing here limits the rights those licences
+**Third-party parts** keep their own licences. Nothing here limits the rights those licences
 give you.
 
 These terms apply to every release published here, even where a notice inside a release says that no permission is

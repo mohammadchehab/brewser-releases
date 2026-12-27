@@ -122,7 +122,7 @@ Then try one of the [recipes](recipes). They are tasks you paste into your agent
 - v0.2.0 accepts five new agent connections in a row, then one more every six minutes. If a new agent can't connect, wait
   six minutes or run `docker restart brewser`. Agents that are already connected keep their connection.
 - v0.2.0 takes eight agent connections at once, and each open Space uses one. When they're all in use, the next one fails
-  with an error that starts with "bridge socket i/o". Close a Space you don't need, then try again.
+  with a connection error. Close a Space you don't need, then try again.
 - A page can try to trick an agent with hidden instructions. Sign in only to the accounts the task needs, and watch
   tasks that matter.
 - This is early software. The current release is {{VERSION}}. To get a notification when there is a new one, press **Watch**, then **Custom**, then
@@ -151,4 +151,4 @@ tar -xJf brewser-{{NUMBER}}-linux-x64.tar.xz
 
 </details>
 
-<sub>© 2026 Brewser. Built on Chromium.</sub>
+<sub>© 2026 Brewser.</sub>
