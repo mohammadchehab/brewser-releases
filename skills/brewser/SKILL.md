@@ -70,7 +70,9 @@ only they can make. Not for cookie banners: decline the optional cookies and go 
 
 - `message`: what they should do, at most 200 characters.
 - Tell them in the chat what to do, with the take-over link the call answers with. They take over from their Mac or
-  their phone and type straight into the browser, so their passwords never go through you.
+  their phone and type straight into the browser, so never ask them for a password in the chat.
+- Before you hand over a page for a password, open it again with `page_navigate` if you can, and don't run anything on it
+  after that.
 - Wait for their reply. Do not poll: calls answer `paused` until they press **Hand back** in the bar. Then carry on
   from where you stopped.
 
