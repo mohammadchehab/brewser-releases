@@ -53,9 +53,10 @@ accounts, following stocks, applying for jobs.
 
 - Your browser profile, with your sign-ins and your history, stays in a folder on your own server. We can't see it, and we
   can't see which sites you visit.
-- When a site asks for a password, you take over and type it into the browser yourself, and it isn't sent to us. While you have
-  control, Brewser blocks the agent from reading the page or taking a picture of it. After you hand back it can see what's
-  still on the page, so finish signing in first.
+- When a site asks for a password, you take over and type it into the browser yourself, and it isn't sent to us. Press
+  reload in Brewser before you type a password, because something your agent did on the page earlier could still read what
+  you type. Don't let Brewser save the password. After you hand back, the agent can see what's still on the page, so finish
+  signing in first.
 - The pages your agent reads go to the company behind that agent, such as Anthropic or OpenAI. Their terms say what they do
   with them.
 - When you open the live view, a Google server helps set up the connection, so Google can see your IP address. That server
