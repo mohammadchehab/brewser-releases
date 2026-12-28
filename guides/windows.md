@@ -13,8 +13,8 @@ You need Windows 10 or 11 on an ordinary x64 PC (not ARM). 16 GB of memory is a 
 
 ## Install Brewser
 
-1. In Ubuntu, paste this and press Enter. The first download can take 10 minutes, and nothing moves on the screen until
-   it is done.
+1. In Ubuntu, paste this and press Enter. Nothing moves on the screen while it downloads, so keep this window open until it
+   prints your owner key.
 
    ```bash
    curl -fsSL https://github.com/mohammadchehab/brewser-releases/releases/latest/download/install.sh | sh
