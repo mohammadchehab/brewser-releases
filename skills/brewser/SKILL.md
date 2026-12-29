@@ -34,8 +34,8 @@ their instance was set up), then names the agent and allows it to drive Brewser.
 2. **Open a Space.** `space_create` with `task` (what you are doing, at most 120 characters; the person sees it as
    the Space's name and in the bar) and, optionally, `profile` (an id from `profile_list`; omit it for the profile
    the person is looking at). It returns a `space_id`. There is one Space per sign-in at a time. Self-hosted
-   v0.2.0 takes eight agent connections at once and each open Space uses one; when they are all in use, calls fail
-   with a connection error. A hosted plan has its own cap. Either way, release a Space of yours that you no longer
+   v0.2.1 takes eight agent connections at once and each open Space uses one; when they are all in use, the answer
+   says so and names the Spaces you hold. A hosted plan has its own cap. Either way, release a Space of yours that you no longer
    need, or ask the person to.
 3. **Show it in the chat.** Call `view_open` with the `space_id` right after `space_create`, on every task, before
    any `page_` tool. It refreshes by itself, so once per Space is enough. It is view only.
