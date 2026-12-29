@@ -47,7 +47,7 @@ accounts, following stocks, applying for jobs.
   [Python script](https://brewser.dev/scripts) and cron do it without an agent.
 - You sign in to a site once in Brewser, and the agent uses that session until the site ends it.
 - At a password, a code or a payment, the agent hands over to you. You do that step and hand back.
-- Each task gets its own window, called a Space. v0.2.0 runs up to eight at once.
+- Each task gets its own window, called a Space. v0.2.1 runs up to eight at once.
 
 ## Privacy
 
@@ -59,8 +59,8 @@ accounts, following stocks, applying for jobs.
   signing in first.
 - The pages your agent reads go to the company behind that agent, such as Anthropic or OpenAI. Their terms say what they do
   with them.
-- When you open the live view, a Google server helps set up the connection, so Google can see your IP address. That server
-  doesn't get your sites, your passwords or the picture. Like many browsers, Brewser also contacts Google by itself, for example when it starts and when it sees a sign-in form.
+- The live view doesn't use another company's server to connect.
+- Brewser still contacts Google by itself, for example for a spelling dictionary the first time it starts.
 
 ## If you use Playwright MCP or Ego Lite
 
@@ -81,18 +81,31 @@ The full terms are in [LICENSE.md](LICENSE.md).
 
 ## Run it yourself
 
-You need Linux on x64 (not ARM) and Docker. The container may use up to 6 GB of memory and 2 CPU cores.
-On a Windows PC, it runs in Ubuntu with Docker Desktop: follow [Run Brewser on Windows](guides/windows.md).
-A Mac app is in development.
+You need Docker, and a computer or server with an x64 processor (not ARM). The container may use up to 6 GB of memory and
+2 CPU cores.
+
+On Linux, paste this in a terminal:
 
 ```bash
 curl -fsSL https://github.com/mohammadchehab/brewser-releases/releases/latest/download/install.sh | sh
 ```
 
+On Windows 11, start Docker Desktop and paste this in PowerShell:
+
+```powershell
+irm https://github.com/mohammadchehab/brewser-releases/releases/latest/download/install.ps1 | iex
+```
+
+If you don't have Docker Desktop yet, follow [Run Brewser on Windows](guides/windows.md). If you already run Brewser in
+Ubuntu on Windows, keep using the Linux command there, because the PowerShell one starts empty.
+
+On a Mac, put it on a Linux server and open it in Chrome or Edge. The [hosting guide](https://brewser.dev/host) shows how.
+
 1. Save the owner key it prints. You only see it once.
 2. Add `http://127.0.0.1:8080/mcp` to your agent. In Claude Code:
    `claude mcp add --transport http brewser http://127.0.0.1:8080/mcp`
-3. Open `http://127.0.0.1:8080/take-over` to watch the agent or take over from it.
+3. Open `http://127.0.0.1:8080/take-over` to watch the agent or take over from it. On Windows, use Chrome or Edge, because
+   Firefox can't show the video there.
 
 If it works for you, please star this repository so other people can find it. Our hosted version isn't open yet. You can
 [ask us to tell you when it opens](https://brewser.ai/request-access). Asking is free, with no card
@@ -109,7 +122,7 @@ docker run -d --name brewser --restart unless-stopped --shm-size 1g \
   --security-opt seccomp=seccomp-userns.json \
   -p 127.0.0.1:8080:8080 -p 127.0.0.1:50100-50109:50100-50109/udp \
   -v brewser:/data -e BREWSER_OWNER_KEY_SHA256="$(printf %s "$key" | sha256sum | cut -d' ' -f1)" \
-  ghcr.io/mohammadchehab/brewser-releases:0.2.0
+  ghcr.io/mohammadchehab/brewser-releases:0.2.1
 ```
 
 </details>
@@ -138,14 +151,20 @@ Then try one of the [recipes](recipes). They are tasks you paste into your agent
 ## What to know before you install
 
 - Some sites block automated browsers, or browsers on data-center addresses. Brewser doesn't get around that.
-- "Continue with Google" and other sign-in popups don't work in v0.2.0. Sign in with an email and password where you can.
-- v0.2.0 accepts five new agent connections in a row, then one more every six minutes. If a new agent can't connect, wait
-  six minutes or run `docker restart brewser`. Agents that are already connected keep their connection.
-- v0.2.0 takes eight agent connections at once, and each open Space uses one. When they're all in use, the next one fails
-  with a connection error. Close a Space you don't need, then try again.
+- Since v0.2.1, the "Continue with Google" pop-up opens and your agent can follow it. We haven't tested a finished sign-in
+  yet, so use an email and password where you can.
+- A new install only shows the video on the machine it runs on. To open it from your phone or another computer, follow
+  [Use Brewser from your phone](guides/phone.md). If you use your own domain, UDP ports 50100 to 50109 must also be open in
+  the server's firewall. Do step 2 of that guide again after every upgrade with the installer.
+- Sites that need WebGL, such as some 3D and design tools, are off by default. To turn it on, set `BREWSER_WEBGL=1` when you
+  install, and again each time you upgrade. It gives web pages more ways to attack the browser, so do it only if you
+  trust the sites you open.
+- Eight agents can be connected at once, and each open Space uses one of those connections. When they're all in use, the
+  next agent is told so. Close a Space you don't need, then try again.
+- Brewser doesn't warn you about dangerous sites, such as fake login pages.
 - A page can try to trick an agent with hidden instructions. Sign in only to the accounts the task needs, and watch
   tasks that matter.
-- This is early software. The current release is v0.2.0. To get a notification when there is a new one, press **Watch**, then **Custom**, then
+- This is early software. The current release is v0.2.1. To get a notification when there is a new one, press **Watch**, then **Custom**, then
   **Releases**.
 
 ## Help make it better
@@ -159,7 +178,7 @@ These are the days we plan for, and they can move.
 
 | Version | Planned for | What you get |
 |---|---|---|
-| 0.2.1 | 29 December 2026 | Install it on Windows 11 with Docker Desktop and one line in PowerShell. You don't need Ubuntu any more |
+| 0.2.1 | Released on 29 December 2026 | Install it on Windows 11 with Docker Desktop and one line in PowerShell. You don't need Ubuntu any more |
 | 0.2.2 | 1 January 2027 | See the site's mobile version when you take over from your phone, and give each profile its own proxy. Your passwords are better protected from your agent |
 | 0.2.3 | 4 January 2027 | Run it on a Mac with an Apple chip, in Docker |
 | 0.2.4 | 7 January 2027 | Bring your logins, bookmarks and history from Chrome, on Windows and Linux |
@@ -175,13 +194,13 @@ Every release is on the [Releases page](https://github.com/mohammadchehab/brewse
 `SHA256SUMS` so you can check each file.
 
 <details>
-<summary>Download only the browser, v0.2.0 for Linux x64</summary>
+<summary>Download only the browser, v0.2.1 for Linux x64</summary>
 
 ```bash
-curl -fsSLO https://github.com/mohammadchehab/brewser-releases/releases/download/v0.2.0/brewser-0.2.0-linux-x64.tar.xz
-curl -fsSLO https://github.com/mohammadchehab/brewser-releases/releases/download/v0.2.0/SHA256SUMS
+curl -fsSLO https://github.com/mohammadchehab/brewser-releases/releases/download/v0.2.1/brewser-0.2.1-linux-x64.tar.xz
+curl -fsSLO https://github.com/mohammadchehab/brewser-releases/releases/download/v0.2.1/SHA256SUMS
 sha256sum -c --ignore-missing SHA256SUMS
-tar -xJf brewser-0.2.0-linux-x64.tar.xz
+tar -xJf brewser-0.2.1-linux-x64.tar.xz
 ```
 
 </details>
