@@ -106,6 +106,8 @@ On a Mac, put it on a Linux server and open it in Chrome or Edge. The [hosting g
    `claude mcp add --transport http brewser http://127.0.0.1:8080/mcp`
 3. Open `http://127.0.0.1:8080/take-over` to watch the agent or take over from it. On Windows, use Chrome or Edge, because
    Firefox can't show the video there.
+   If the link your agent gives you opens a different window, click the number at the top right and pick the one that
+   says **Running** and has your task's name.
 
 If it works for you, please star this repository so other people can find it. Our hosted version isn't open yet. You can
 [ask us to tell you when it opens](https://brewser.ai/request-access). Asking is free, with no card
