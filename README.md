@@ -153,6 +153,22 @@ Then try one of the [recipes](recipes). They are tasks you paste into your agent
 You can [report a bug](https://github.com/mohammadchehab/brewser-releases/issues/new/choose), share a recipe, or write a
 setup guide for your server. [CONTRIBUTING.md](CONTRIBUTING.md) explains how.
 
+## Roadmap
+
+These are the days we plan for, and they can move.
+
+| Version | Planned for | What you get |
+|---|---|---|
+| 0.2.1 | 29 December 2026 | Install it on Windows 11 with Docker Desktop and one line in PowerShell. You don't need Ubuntu any more |
+| 0.2.2 | 1 January 2027 | See the site's mobile version when you take over from your phone, and give each profile its own proxy. Your passwords are better protected from your agent |
+| 0.2.3 | 4 January 2027 | Run it on a Mac with an Apple chip, in Docker |
+| 0.2.4 | 7 January 2027 | Bring your logins, bookmarks and history from Chrome, on Windows and Linux |
+| 0.2.5 | 10 January 2027 | Have more than 8 agents at once |
+| 0.2.6 | 13 January 2027 | Restart Brewser and your agent keeps its Space |
+| 0.2.7 | 16 January 2027 | Take-over on the phone gets better, and Stop works when a pop-up is open |
+
+There's a bit more about each one on [brewser.ai/roadmap](https://brewser.ai/roadmap).
+
 ## Releases
 
 Every release is on the [Releases page](https://github.com/mohammadchehab/brewser-releases/releases), with
