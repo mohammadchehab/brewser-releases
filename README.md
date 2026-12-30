@@ -47,7 +47,7 @@ accounts, following stocks, applying for jobs.
   [Python script](https://brewser.dev/scripts) and cron do it without an agent.
 - You sign in to a site once in Brewser, and the agent uses that session until the site ends it.
 - At a password, a code or a payment, the agent hands over to you. You do that step and hand back.
-- Each task gets its own window, called a Space. v0.2.1 runs up to eight at once.
+- Each task gets its own window, called a Space. v0.2.2 runs up to eight at once.
 
 ## Privacy
 
@@ -124,7 +124,7 @@ docker run -d --name brewser --restart unless-stopped --shm-size 1g \
   --security-opt seccomp=seccomp-userns.json \
   -p 127.0.0.1:8080:8080 -p 127.0.0.1:50100-50109:50100-50109/udp \
   -v brewser:/data -e BREWSER_OWNER_KEY_SHA256="$(printf %s "$key" | sha256sum | cut -d' ' -f1)" \
-  ghcr.io/mohammadchehab/brewser-releases:0.2.1
+  ghcr.io/mohammadchehab/brewser-releases:0.2.2
 ```
 
 </details>
@@ -166,7 +166,7 @@ Then try one of the [recipes](recipes). They are tasks you paste into your agent
 - Brewser doesn't warn you about dangerous sites, such as fake login pages.
 - A page can try to trick an agent with hidden instructions. Sign in only to the accounts the task needs, and watch
   tasks that matter.
-- This is early software. The current release is v0.2.1. To get a notification when there is a new one, press **Watch**, then **Custom**, then
+- This is early software. The current release is v0.2.2. To get a notification when there is a new one, press **Watch**, then **Custom**, then
   **Releases**.
 
 ## Help make it better
@@ -181,7 +181,7 @@ These are the days we plan for, and they can move.
 | Version | Planned for | What you get |
 |---|---|---|
 | 0.2.1 | Released on 29 December 2026 | Install it on Windows 11 with Docker Desktop and one line in PowerShell. You don't need Ubuntu any more |
-| 0.2.2 | 1 January 2027 | See the site's mobile version when you take over from your phone, and give each profile its own proxy. Your passwords are better protected from your agent |
+| 0.2.2 | Released on 30 December 2026 | See the site's mobile version when you take over from your phone, and give each profile its own proxy. Your passwords are better protected from your agent |
 | 0.2.3 | 4 January 2027 | Run it on a Mac with an Apple chip, in Docker |
 | 0.2.4 | 7 January 2027 | Bring your logins, bookmarks and history from Chrome, on Windows and Linux |
 | 0.2.5 | 10 January 2027 | Have more than 8 agents at once |
@@ -196,13 +196,13 @@ Every release is on the [Releases page](https://github.com/mohammadchehab/brewse
 `SHA256SUMS` so you can check each file.
 
 <details>
-<summary>Download only the browser, v0.2.1 for Linux x64</summary>
+<summary>Download only the browser, v0.2.2 for Linux x64</summary>
 
 ```bash
-curl -fsSLO https://github.com/mohammadchehab/brewser-releases/releases/download/v0.2.1/brewser-0.2.1-linux-x64.tar.xz
-curl -fsSLO https://github.com/mohammadchehab/brewser-releases/releases/download/v0.2.1/SHA256SUMS
+curl -fsSLO https://github.com/mohammadchehab/brewser-releases/releases/download/v0.2.2/brewser-0.2.2-linux-x64.tar.xz
+curl -fsSLO https://github.com/mohammadchehab/brewser-releases/releases/download/v0.2.2/SHA256SUMS
 sha256sum -c --ignore-missing SHA256SUMS
-tar -xJf brewser-0.2.1-linux-x64.tar.xz
+tar -xJf brewser-0.2.2-linux-x64.tar.xz
 ```
 
 </details>
