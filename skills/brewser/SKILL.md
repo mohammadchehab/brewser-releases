@@ -73,6 +73,9 @@ only they can make. Not for cookie banners: decline the optional cookies and go 
   their phone and type straight into the browser, so never ask them for a password in the chat.
 - In 0.2.1 the link can open a different Space. Tell them the task's name, and to click the number at the top right and
   pick the one that says **Running** with that name.
+- In 0.2.2, if a menu is still open in Brewser, a take-over link can't open its Space. That can be the three-dots
+  menu, a right-click menu, the site information or the tab search. The page then says "The Space that needs you did
+  not open." Press Connect, close the menu, and open the link again.
 - Before you hand over a page for a password, open it again with `page_navigate` if you can, and don't run anything on it
   after that.
 - Wait for their reply. Do not poll: calls answer `paused` until they press **Hand back** in the bar. Then carry on
