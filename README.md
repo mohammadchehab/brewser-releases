@@ -30,9 +30,18 @@
 
 ## Run it yourself
 
-You need Docker, and a computer or server with an x64 processor (not ARM). It may use up to 6 GB of memory and 2 CPU cores.
+### What you need
 
-**1. Install it.** On Linux, paste this in a terminal:
+- **Docker**, or Docker Desktop on Windows 11
+- **Processor:** x64, so Intel or AMD, not ARM
+- **CPU:** 2 cores. The installer doesn't let Brewser use more
+- **Memory:** 4 GB or more on a server. On a Windows PC, 16 GB is a good size. The installer lets Brewser use up to
+  6 GB, and less on a smaller server
+- **Disk:** 10 GB free. Brewser itself takes about 2.5 GB, and an upgrade needs room for the old and the new one
+
+### Install it
+
+**1. Run the installer.** On Linux, paste this in a terminal:
 
 ```bash
 curl -fsSL https://github.com/mohammadchehab/brewser-releases/releases/latest/download/install.sh | sh
