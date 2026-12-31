@@ -1,0 +1,24 @@
+{
+  "name": "brewser",
+  "displayName": "Brewser",
+  "version": "0.1.0",
+  "description": "Your agent works in your own Brewser, the browser you host yourself. When a site asks you to sign in or pay, you do it on the page and your agent can carry on.",
+  "author": {
+    "name": "BREWSER AI LTD",
+    "url": "https://brewser.ai"
+  },
+  "homepage": "https://brewser.ai/install",
+  "license": "SEE LICENSE IN LICENSE",
+  "userConfig": {
+    "server_url": {
+      "type": "string",
+      "title": "Your Brewser address",
+      "description": "The address of the Brewser you run, with /mcp at the end. If it's on this computer, use http://127.0.0.1:8080/mcp. If it's on another computer or a server, the address has to start with https://",
+      "required": true
+    }
+  },
+  "privacyPolicyUrl": "https://brewser.ai/privacy",
+  "icon": "./.claude-plugin/icon.png",
+  "supportUrl": "https://brewser.ai/contact",
+  "termsOfServiceUrl": "https://brewser.ai/terms"
+}
