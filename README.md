@@ -1,6 +1,9 @@
 <!-- Edit README.tmpl, not README.md, then run ./render-readme.sh. The version is in VERSION. -->
 <p align="center">
-  <img src="assets/mark.svg" width="72" alt="Brewser">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/mark-dark.svg">
+    <img src="assets/mark.svg" width="72" alt="Brewser">
+  </picture>
 </p>
 
 <h1 align="center">Brewser</h1>
@@ -9,112 +12,58 @@
   <b>Brewser is an AI agent browser that runs on your own server.</b><br>
   You use Claude, Codex, Hermes or another agent as you do now, and when it has to do something on a website, it can do it in Brewser.<br>
   And if the site wants a password or a code? It can stop and give you a link, you do that part, and it can carry on.<br>
-  You don't pay anything if you host it yourself. Your sign-ins and your browsing history stay on your server, none of it is sent to us.
+  It's free, you host it yourself, and your logins stay on your own server.
 </p>
 
 <p align="center">
-  <a href="https://brewser.ai">Website</a> ·
-  <a href="#run-it-yourself">Self-host</a> ·
-  <a href="recipes">Recipes</a> ·
-  <a href="https://brewser.dev">Developers</a> ·
+  <a href="#run-it-yourself">Install</a> ·
+  <a href="#give-it-a-job">Recipes</a> ·
+  <a href="https://brewser.dev">Guides</a> ·
   <a href="https://brewser.ai/compare">Compare</a> ·
+  <a href="https://brewser.ai">Website</a> ·
   <a href="https://github.com/mohammadchehab/brewser-releases/issues/new/choose">Report a bug</a>
 </p>
 
 <p align="center">
-  <img src="assets/first-issue.gif" width="560" alt="Brewser on github.com: the agent opens the VS Code repository, searches the issues for the label good first issue, and opens one of the 15 results.">
+  <img src="assets/groceries.gif" width="640" alt="An agent gets a list of ten groceries. It compares 37 bags of rice on amazon.ae, skips one without reviews, and fills the cart for AED 142.34. The person checks the cart on their phone.">
 </p>
-
-## Why I built it
-
-I'd ask an agent to do something on a site and it would tell me yes. An hour later it would come back with "oh, well, we
-couldn't, because of this and because of that."
-
-It was using the browser on my own computer, the one I was working on. It was slow, it clashed with the tabs I was opening,
-and it ate the memory. If I switched the computer off, the job was dead. Sometimes it started writing Playwright scripts
-instead, and it felt like it was trying to hack the site. And when someone changes something on the site, you have to go
-back and update the scripts.
-
-So I built Brewser. The agent's browser runs on a server, so I can switch my laptop off and it keeps working. It clicks and
-types on the page like I would. When it needs me it sends me a link, I tap on it, I do my bit, and it continues.
-
-You can use it for anything you'd do in a browser: collecting data from sites, running your business or your social media
-accounts, following stocks, applying for jobs.
-
-## What it does
-
-- It works with Claude, Codex, Hermes, or anything else that connects to an MCP server.
-- It can scrape. Ask your agent for a table and it reads the pages for you, also on sites where you're signed in. For the same job every morning, a short
-  [Python script](https://brewser.dev/scripts) and cron do it without an agent.
-- You sign in to a site once in Brewser, and the agent uses that session until the site ends it.
-- At a password, a code or a payment, the agent hands over to you. You do that step and hand back.
-- Each task gets its own window, called a Space. v0.2.2 runs up to eight at once.
-
-## Privacy
-
-- Your browser profile, with your sign-ins and your history, stays in a folder on your own server. We can't see it, and we
-  can't see which sites you visit.
-- When a site asks for a password, you take over and type it into the browser yourself, and it isn't sent to us. Press
-  reload in Brewser before you type a password, because something your agent did on the page earlier could still read what
-  you type. Don't let Brewser save the password. After you hand back, the agent can see what's still on the page, so finish
-  signing in first.
-- The pages your agent reads go to the company behind that agent, such as Anthropic or OpenAI. Their terms say what they do
-  with them.
-- The live view doesn't use another company's server to connect.
-- Brewser still contacts Google by itself, for example for a spelling dictionary the first time it starts.
-
-## If you use Playwright MCP or Ego Lite
-
-Playwright MCP is good for testing your own site at your desk. Ego Lite is a browser app for a Mac or a Windows PC. Brewser
-is for when the browser should run on a Linux server, stay signed in, and call you when a site needs you. These pages say
-where each one is better:
-
-- [Playwright MCP alternatives, by job](https://brewser.ai/blog/playwright-mcp-alternatives)
-- [Brewser vs Playwright MCP](https://brewser.ai/blog/brewser-vs-playwright)
-- [Brewser vs Ego Lite](https://brewser.ai/blog/brewser-vs-ego-lite)
-- [Ego Lite on Linux](https://brewser.ai/blog/ego-lite-linux)
-- [Brewser vs Browse AI](https://brewser.ai/blog/brewser-vs-browse-ai)
-
-## Licence
-
-Brewser is free to self-host, for yourself or at work. You may not sell it or offer it to others as a hosted service.
-The full terms are in [LICENSE.md](LICENSE.md).
+<p align="center"><sub>A real run on amazon.ae on 29 December 2026, signed out. Nothing was ordered. Amazon has no connection with Brewser.</sub></p>
 
 ## Run it yourself
 
-You need Docker, and a computer or server with an x64 processor (not ARM). The container may use up to 6 GB of memory and
-2 CPU cores.
+You need Docker, and a computer or server with an x64 processor (not ARM). It may use up to 6 GB of memory and 2 CPU cores.
 
-On Linux, paste this in a terminal:
+**1. Install it.** On Linux, paste this in a terminal:
 
 ```bash
 curl -fsSL https://github.com/mohammadchehab/brewser-releases/releases/latest/download/install.sh | sh
 ```
 
-On Windows 11, start Docker Desktop and paste this in PowerShell:
+On Windows 11, start Docker Desktop and paste this in PowerShell. The [Windows guide](guides/windows.md) helps if you don't have
+Docker Desktop yet, or if you already run Brewser in Ubuntu on Windows.
 
 ```powershell
 irm https://github.com/mohammadchehab/brewser-releases/releases/latest/download/install.ps1 | iex
 ```
 
-If you don't have Docker Desktop yet, follow [Run Brewser on Windows](guides/windows.md). If you already run Brewser in
-Ubuntu on Windows, keep using the Linux command there, because the PowerShell one starts empty.
-
 On a Mac, put it on a Linux server and open it in Chrome or Edge. The [hosting guide](https://brewser.dev/host) shows how.
 
-1. Save the owner key it prints. You only see it once.
-2. Add `http://127.0.0.1:8080/mcp` to your agent. In Claude Code:
-   `claude mcp add --transport http brewser http://127.0.0.1:8080/mcp`
-3. Open `http://127.0.0.1:8080/take-over` to watch the agent or take over from it. On Windows, use Chrome or Edge, because
-   Firefox can't show the video there.
-   In 0.2.2, if a menu is still open in Brewser, a take-over link can't open its Space. That can be the three-dots
-   menu, a right-click menu, the site information or the tab search. The page then says "The Space that needs you did
-   not open." Press Connect, close the menu, and open the link again.
+Save the owner key it prints, because you only see it once.
 
-If it works for you, please star this repository so other people can find it. Our hosted version isn't open yet. You can
-[ask us to tell you when it opens](https://brewser.ai/request-access). Asking is free, with no card
-and no commitment. The first 10 people to sign up get their first month of Personal free when it opens, then it's $12 a
-month.
+**2. Connect your agent.** The address is `http://127.0.0.1:8080/mcp`. If you use Claude Code, paste these two:
+
+```bash
+claude mcp add --transport http brewser http://127.0.0.1:8080/mcp
+npx skills add mohammadchehab/brewser-releases
+```
+
+The second one is a skill. Your agent reads in there how to open a window in Brewser, how to work on a page and how to give it to
+you when it needs you.
+
+**3. Watch it.** Open `http://127.0.0.1:8080/take-over` and you see what your agent is doing, and you can take over there too. On
+Windows, use Chrome or Edge, because Firefox can't show the video there.
+
+So now give it a job, there are five below. And if it did the job for you, please star this repository so other people can find it.
 
 <details>
 <summary>Start the same container by hand, without piping a script to sh</summary>
@@ -136,45 +85,93 @@ browser's sandbox. Normal Docker on Ubuntu is fine.
 
 ### From your phone, or from Claude on the web
 
-After the install above, Brewser only listens on the machine it runs on. To open it on your phone, follow
-[Use Brewser from your phone](guides/phone.md). It goes over Tailscale, so nothing is opened to the internet.
+After the install, Brewser only listens on the machine it runs on. To open it on your phone or another computer, follow
+[Use Brewser from your phone](guides/phone.md). It goes over Tailscale, so nothing is opened to the internet. Do step 2 of that
+guide again after every upgrade.
 
 Claude on the web can't reach that private address. For that you need a server with a public IP and
 [your own domain](guides/phone.md#use-your-own-domain-instead).
 
-## Teach your agent to use it
+### If you'd rather not host it
 
-This adds the Brewser skill, which tells your agent how to open a window, work on a page and hand over to you:
+[Request access](https://brewser.ai/request-access) to a hosted version. First 10 sign-ups get a free month.
 
-```bash
-npx skills add mohammadchehab/brewser-releases
-```
+## Give it a job
 
-Then try one of the [recipes](recipes). They are tasks you paste into your agent.
+Open one, copy the task and paste it into your agent. The last one is a Python script you run yourself. We ran all of them, and
+you can see on the page what came out.
 
-## What to know before you install
+- [Find a job you can still apply for](https://brewser.dev/recipes/find-a-job)
+- [Find out when a price drops](https://brewser.dev/recipes/price-drop)
+- [Get the news in one short list](https://brewser.dev/recipes/news-list)
+- [Find out what's leaving Netflix](https://brewser.dev/recipes/leaving-netflix)
+- [Check your website for broken pages](https://brewser.dev/recipes/check-pages)
+
+There are more in [recipes](recipes).
+
+## What you get
+
+- **You sign in once.** You do it in Brewser, and your agent can use that until the site signs you out. If you go
+  from Claude to Codex later, you're still signed in.
+- **It works without an MCP.** What if a site doesn't have one, or it broke this morning? Your agent can open the website and do
+  it there.
+- **It can scrape.** Ask for a table and your agent can read the pages, also where you're signed in. If you want the same table
+  every morning, you can do that without an agent, with a short [Python script](https://brewser.dev/scripts) and cron.
+- **It does more than one job.** Each one gets its own window, called a Space, so one agent can look for a flight while another
+  one fills in a form. You can connect up to eight agents at once.
+
+## Why I built it
+
+I'd ask an agent to do something on a site and it would tell me yes. An hour later it would come back with "oh, well, we
+couldn't, because of this and because of that."
+
+It was using the browser on my own computer, the one I was working on. It was slow, it clashed with the tabs I was opening,
+and it ate the memory. If I switched the computer off, the job was dead. Sometimes it started writing Playwright scripts
+instead, and it felt like it was trying to hack the site. And when someone changes something on the site, you have to go
+back and update the scripts.
+
+So I built Brewser. The agent's browser runs on a server, so I can switch my laptop off and it keeps working. It clicks and
+types on the page like I would. When it needs me it sends me a link, I tap on it, I do my bit, and it continues.
+
+## Before you give it a password
+
+- Press reload in Brewser before you type a password, because something your agent did on the page earlier could still read
+  what you type. Don't let Brewser save the password. After you hand back, the agent can see what's still on the page, so finish
+  signing in first.
+- In 0.2.2, Caps Lock swaps capital and small letters on the take-over page. Don't use it there, use
+  Shift instead.
+- Your browser profile, with your sign-ins and your history, is kept in a folder on your own server, and none of it is sent to
+  us. The company behind your agent, Anthropic for example, gets what the agent reads on the page. With a model you run yourself,
+  that stays with you too.
+- A page can have hidden instructions in it that try to trick your agent, and Brewser doesn't warn you about fake login pages. So
+  sign in only to the accounts the task needs, and watch the tasks that matter.
+- Brewser still contacts Google by itself, for example for a spelling dictionary the first time it starts.
+
+## If something doesn't work
 
 - Some sites block automated browsers, or browsers on data-center addresses. Brewser doesn't get around that.
-- Since v0.2.1, the "Continue with Google" pop-up opens and your agent can follow it. We haven't tested a finished sign-in
-  yet, so use an email and password where you can.
-- A new install only shows the video on the machine it runs on. To open it from your phone or another computer, follow
-  [Use Brewser from your phone](guides/phone.md). If you use your own domain, UDP ports 50100 to 50109 must also be open in
-  the server's firewall. Do step 2 of that guide again after every upgrade with the installer.
+- The "Continue with Google" pop-up opens and your agent can follow it. We haven't tested a finished sign-in yet, so use an email
+  and password where you can.
+- In 0.2.2, if a menu is still open in Brewser, a take-over link can't open its Space. That can be the three-dots menu, a
+  right-click menu, the site information or the tab search. The page then says "The Space that needs you did not open." Press
+  Connect, close the menu, and open the link again.
+- If your agent says every connection is in use, close a Space you don't need and try again.
 - Sites that need WebGL, such as some 3D and design tools, are off by default. To turn it on, set `BREWSER_WEBGL=1` when you
-  install, and again each time you upgrade. It gives web pages more ways to attack the browser, so do it only if you
-  trust the sites you open.
-- Eight agents can be connected at once, and each open Space uses one of those connections. When they're all in use, the
-  next agent is told so. Close a Space you don't need, then try again.
-- Brewser doesn't warn you about dangerous sites, such as fake login pages.
-- A page can try to trick an agent with hidden instructions. Sign in only to the accounts the task needs, and watch
-  tasks that matter.
-- This is early software. The current release is v0.2.2. To get a notification when there is a new one, press **Watch**, then **Custom**, then
-  **Releases**.
+  install, and again each time you upgrade. It gives web pages more ways to attack the browser, so do it only if you trust the
+  sites you open.
 
-## Help make it better
+Something else? [Report a bug](https://github.com/mohammadchehab/brewser-releases/issues/new/choose).
 
-You can [report a bug](https://github.com/mohammadchehab/brewser-releases/issues/new/choose), share a recipe, or write a
-setup guide for your server. [CONTRIBUTING.md](CONTRIBUTING.md) explains how.
+## If you use Playwright MCP or Ego Lite
+
+Playwright MCP is good for testing your own site at your desk. Ego Lite is a browser app for a Mac or a Windows PC. Brewser is for
+when the browser should run on a server and stay signed in. These pages say where each one is better:
+
+- [Playwright MCP alternatives, by job](https://brewser.ai/blog/playwright-mcp-alternatives)
+- [Brewser vs Playwright MCP](https://brewser.ai/blog/brewser-vs-playwright)
+- [Brewser vs Ego Lite](https://brewser.ai/blog/brewser-vs-ego-lite)
+- [Ego Lite on Linux](https://brewser.ai/blog/ego-lite-linux)
+- [Brewser vs Browse AI](https://brewser.ai/blog/brewser-vs-browse-ai)
 
 ## Roadmap
 
@@ -184,7 +181,7 @@ These are the days we plan for, and they can move.
 |---|---|---|
 | 0.2.1 | Released on 29 December 2026 | Install it on Windows 11 with Docker Desktop and one line in PowerShell. You don't need Ubuntu any more |
 | 0.2.2 | Released on 30 December 2026 | See the site's mobile version when you take over from your phone, and give each profile its own proxy. Your passwords are better protected from your agent |
-| 0.2.3 | 4 January 2027 | Run it on a Mac with an Apple chip, in Docker |
+| 0.2.3 | 4 January 2027 | See which Space is waiting for you, and your agent can answer a page that asks "Are you sure?". The Mac version was planned for this one too, but it's delayed, and there's no new date yet |
 | 0.2.4 | 7 January 2027 | Bring your logins, bookmarks and history from Chrome, on Windows and Linux |
 | 0.2.5 | 10 January 2027 | Have more than 8 agents at once |
 | 0.2.6 | 13 January 2027 | Restart Brewser and your agent keeps its Space |
@@ -194,8 +191,9 @@ There's a bit more about each one on [brewser.ai/roadmap](https://brewser.ai/roa
 
 ## Releases
 
-Every release is on the [Releases page](https://github.com/mohammadchehab/brewser-releases/releases), with
-`SHA256SUMS` so you can check each file.
+The newest version is v0.2.2, and it's still early software. You want to know when the next one is out? Press **Watch**, then
+**Custom**, then **Releases**. All of them are on the [Releases page](https://github.com/mohammadchehab/brewser-releases/releases),
+and there's a `SHA256SUMS` so you can check what you downloaded.
 
 <details>
 <summary>Download only the browser, v0.2.2 for Linux x64</summary>
@@ -208,5 +206,14 @@ tar -xJf brewser-0.2.2-linux-x64.tar.xz
 ```
 
 </details>
+
+## Help make it better
+
+You can share a recipe, or write a setup guide for your server. [CONTRIBUTING.md](CONTRIBUTING.md) explains how.
+
+## Licence
+
+You can use Brewser for yourself or at work. You may not sell it or offer it to others as a hosted service. The full terms are in
+[LICENSE.md](LICENSE.md).
 
 <sub>© 2026 Brewser.</sub>
