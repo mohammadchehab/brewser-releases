@@ -6,9 +6,10 @@
 <h1 align="center">Brewser</h1>
 
 <p align="center">
-  <b>Brewser is a browser for AI agents that runs on your own server.</b><br>
-  When a site asks for a password or a code, the agent stops and sends you a link. You do that part, and it continues.<br>
-  It's free to self-host. Your sign-ins and your browsing history stay on your server, and none of it is sent to us.
+  <b>Brewser is an AI agent browser that runs on your own server.</b><br>
+  You use Claude, Codex, Hermes or another agent as you do now, and when it has to do something on a website, it can do it in Brewser.<br>
+  And if the site wants a password or a code? It can stop and give you a link, you do that part, and it can carry on.<br>
+  You don't pay anything if you host it yourself. Your sign-ins and your browsing history stay on your server, none of it is sent to us.
 </p>
 
 <p align="center">
