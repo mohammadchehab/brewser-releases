@@ -25,9 +25,8 @@
 </p>
 
 <p align="center">
-  <img src="assets/groceries.gif" width="640" alt="An agent gets a list of ten groceries. It compares 37 bags of rice on amazon.ae, skips one without reviews, and fills the cart for AED 142.34. The person checks the cart on their phone.">
+  <img src="assets/groceries.gif" width="640" alt="An agent fills an online grocery cart from a list of ten items, and the person checks it on their phone.">
 </p>
-<p align="center"><sub>A real run on amazon.ae on 29 December 2026, signed out. Nothing was ordered. Amazon has no connection with Brewser.</sub></p>
 
 ## Run it yourself
 
@@ -81,7 +80,7 @@ docker run -d --name brewser --restart unless-stopped --shm-size 1g \
 </details>
 
 If the container keeps restarting, check whether Docker itself is running inside a container, because that can block the
-browser's sandbox. Normal Docker on Ubuntu is fine.
+browser's sandbox.
 
 ### From your phone, or from Claude on the web
 
@@ -175,8 +174,6 @@ when the browser should run on a server and stay signed in. These pages say wher
 
 ## Roadmap
 
-These are the days we plan for, and they can move.
-
 | Version | Planned for | What you get |
 |---|---|---|
 | 0.2.1 | Released on 29 December 2026 | Install it on Windows 11 with Docker Desktop and one line in PowerShell. You don't need Ubuntu any more |
@@ -191,7 +188,7 @@ There's a bit more about each one on [brewser.ai/roadmap](https://brewser.ai/roa
 
 ## Releases
 
-The newest version is {{VERSION}}, and it's still early software. You want to know when the next one is out? Press **Watch**, then
+The newest version is {{VERSION}}. You want to know when the next one is out? Press **Watch**, then
 **Custom**, then **Releases**. All of them are on the [Releases page](https://github.com/mohammadchehab/brewser-releases/releases),
 and there's a `SHA256SUMS` so you can check what you downloaded.
 
@@ -215,5 +212,3 @@ You can share a recipe, or write a setup guide for your server. [CONTRIBUTING.md
 
 You can use Brewser for yourself or at work. You may not sell it or offer it to others as a hosted service. The full terms are in
 [LICENSE.md](LICENSE.md).
-
-<sub>© 2026 Brewser.</sub>
