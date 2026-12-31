@@ -1,6 +1,6 @@
 {
   "name": "brewser",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Your agent works in your own Brewser, the browser you host yourself. When a site asks you to sign in or pay, you do it on the page and your agent can carry on.",
   "author": {
     "name": "BREWSER AI LTD",
