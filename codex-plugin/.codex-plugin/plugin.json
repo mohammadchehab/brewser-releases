@@ -1,0 +1,31 @@
+{
+  "name": "brewser",
+  "version": "0.1.0",
+  "description": "Your agent works in your own Brewser, the browser you host yourself. When a site asks you to sign in or pay, you do it on the page and your agent can carry on.",
+  "author": {
+    "name": "BREWSER AI LTD",
+    "url": "https://brewser.ai"
+  },
+  "homepage": "https://brewser.ai/install",
+  "license": "SEE LICENSE IN LICENSE",
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Brewser",
+    "shortDescription": "A browser you host yourself",
+    "longDescription": "Say you ask your agent to find your last three invoices, and the site wants you to sign in first. With this plugin your agent works in your own Brewser, the browser you host yourself. You open the page there, you sign in, you hand it back and your agent can carry on. The same when a site asks for a code or a payment, that part is yours. You need a Brewser that's already running, on your computer or on your server. You don't have one yet? It's free to host yourself: https://brewser.ai/install",
+    "developerName": "BREWSER AI LTD",
+    "category": "Productivity",
+    "capabilities": ["Read", "Write"],
+    "websiteURL": "https://brewser.ai",
+    "supportURL": "https://brewser.ai/contact",
+    "privacyPolicyURL": "https://brewser.ai/privacy",
+    "termsOfServiceURL": "https://brewser.ai/terms",
+    "defaultPrompt": [
+      "Use Brewser to open my phone company's site, find my last three invoices and tell me the total.",
+      "Help me connect my Brewser, I have it running already."
+    ],
+    "composerIcon": "./assets/icon.png",
+    "logo": "./assets/icon.png"
+  }
+}

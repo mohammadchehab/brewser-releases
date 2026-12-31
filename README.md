@@ -68,6 +68,18 @@ npx skills add mohammadchehab/brewser-releases
 The second one is a skill. Your agent reads in there how to open a window in Brewser, how to work on a page and how to give it to
 you when it needs you.
 
+If you use Codex, paste these three instead. The last one opens a page from your own Brewser, you enter the owner key there and
+click Allow:
+
+```bash
+codex plugin marketplace add mohammadchehab/brewser-releases
+codex plugin add brewser@brewser
+codex mcp login brewser
+```
+
+The skill is already in the plugin. Is your Brewser on a server? Then you need your own address, and the
+[plugin's page](codex-plugin/README.md) has the command for that.
+
 **3. Watch it.** Open `http://127.0.0.1:8080/take-over` and you see what your agent is doing, and you can take over there too. On
 Windows, use Chrome or Edge, because Firefox can't show the video there.
 
