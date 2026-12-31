@@ -184,7 +184,7 @@ These are the days we plan for, and they can move.
 |---|---|---|
 | 0.2.1 | Released on 29 December 2026 | Install it on Windows 11 with Docker Desktop and one line in PowerShell. You don't need Ubuntu any more |
 | 0.2.2 | Released on 30 December 2026 | See the site's mobile version when you take over from your phone, and give each profile its own proxy. Your passwords are better protected from your agent |
-| 0.2.3 | 4 January 2027 | Run it on a Mac with an Apple chip, in Docker |
+| 0.2.3 | 4 January 2027 | See which Space is waiting for you, and your agent can answer a page that asks "Are you sure?". The Mac version was planned for this one too, but it's delayed, and there's no new date yet |
 | 0.2.4 | 7 January 2027 | Bring your logins, bookmarks and history from Chrome, on Windows and Linux |
 | 0.2.5 | 10 January 2027 | Have more than 8 agents at once |
 | 0.2.6 | 13 January 2027 | Restart Brewser and your agent keeps its Space |
