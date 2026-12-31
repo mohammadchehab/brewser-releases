@@ -11,7 +11,7 @@ It prints an owner key when you install it. Save it, because you only see it onc
 ## Set it up
 
 1. Install the plugin. It asks for your Brewser address, and it has to end in /mcp. If Brewser is on the same computer, it's http://127.0.0.1:8080/mcp. If it's on another computer or a server, the address has to start with https://
-2. Type /mcp, pick plugin:brewser:brewser and sign in. A page from your own Brewser opens, you enter the owner key there and click Allow. Then it asks for a name for your agent. Keep the one that's there or type your own, and click Allow again.
+2. Type /mcp, pick plugin:brewser:brewser and sign in. A page from your own Brewser opens, you enter the owner key there and click Allow. Then it asks for a name for your agent. Keep the one that's there, or type one if the box is empty, and click Allow again.
 3. Now ask for something on a website, for example "Find my last three invoices on this site and tell me the total."
 
 ## When you sign in to a site
