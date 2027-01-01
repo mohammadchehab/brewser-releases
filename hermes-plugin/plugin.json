@@ -1,0 +1,9 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "brewser",
+  "version": "0.1.0",
+  "description": "A browser you host yourself, that you and your agent use together. When a site asks you to sign in or pay, you do it on the page and your agent can carry on.",
+  "author": { "name": "BREWSER AI LTD", "url": "https://brewser.ai" },
+  "homepage": "https://brewser.ai/install",
+  "repository": "https://github.com/mohammadchehab/brewser-releases"
+}
