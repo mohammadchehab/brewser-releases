@@ -31,9 +31,9 @@ It prints an owner key when you install it. Save it, because you only see it onc
    codex mcp login brewser
    ```
 
-   A page from your own Brewser opens, you enter the owner key there and click Allow. Then it asks for a name for your agent. Keep the one that's there, or type one if the box is empty, and click Allow again.
+   A page from your own Brewser opens, you enter the owner key there and click Allow. Then it asks for a name for your agent. Keep the one that's there, or type one if the box is empty, and click Allow again. If it says "Another agent already uses this name", type a different one and click Allow.
 
-4. Start a new chat in Codex and ask for something on a website, for example "Use Brewser to open my phone company's site, find my last three invoices and tell me the total."
+4. Start a new chat in Codex and ask for something on a website, for example "Use Brewser to open my phone company's site, find my last three invoices and tell me the total." If Codex says it can't find Brewser, quit the app, open it again and start a new chat.
 
 ## When you sign in to a site
 

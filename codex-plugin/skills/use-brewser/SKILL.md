@@ -20,6 +20,6 @@ Brewser isn't connected yet. Tell the person that, and don't use another browser
 - On this computer: `codex mcp add brewser --url http://127.0.0.1:8080/mcp`
 - On another computer or a server, with their own address: `codex mcp add brewser --url https://their-address/mcp`. The address has to start with https:// and end in /mcp.
 
-The command opens a page from their own Brewser. They enter the owner key there and click Allow. Then it asks for a name for the agent. If the box is empty, they type one, and they click Allow again. Never ask for the owner key in the chat. When that's done, tell them to start a new chat.
+The command opens a page from their own Brewser. They enter the owner key there and click Allow. Then it asks for a name for the agent. If the box is empty, they type one, and they click Allow again. If it says "Another agent already uses this name", they type a different one and click Allow. Never ask for the owner key in the chat. When that's done, tell them to start a new chat. If that chat doesn't see Brewser either, tell them to quit the app, open it again and start another one.
 
 If they don't have a Brewser yet, they can install it first: https://brewser.ai/install
