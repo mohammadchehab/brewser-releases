@@ -1,7 +1,7 @@
 <!-- Edit README.tmpl, not README.md, then run ./render-readme.sh. The version is in VERSION. -->
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/mark-dark.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/mohammadchehab/brewser-releases/main/assets/mark-dark.svg">
     <img src="assets/mark.svg" width="72" alt="Brewser">
   </picture>
 </p>
