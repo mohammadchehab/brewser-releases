@@ -199,11 +199,12 @@ when the browser should run on a server and stay signed in. These pages say wher
 |---|---|---|
 | 0.2.1 | Released on 29 December 2026 | Install it on Windows 11 with Docker Desktop and one line in PowerShell. You don't need Ubuntu any more |
 | 0.2.2 | Released on 30 December 2026 | See the site's mobile version when you take over from your phone, and give each profile its own proxy. Your passwords are better protected from your agent |
-| 0.2.3 | 4 January 2027 | See which Space is waiting for you, and your agent can answer a page that asks "Are you sure?". The Mac version was planned for this one too, but it's delayed, and there's no new date yet |
+| 0.2.3 | 4 January 2027 | See which Space is waiting for you, and your agent can answer a page that asks "Are you sure?". The Mac version was planned for this one too, but it's delayed. It ran on a Mac on 31 December, the last tests are still open, and there's no new date yet |
 | 0.2.4 | 7 January 2027 | Bring your logins, bookmarks and history from Chrome, on Windows and Linux |
 | 0.2.5 | 10 January 2027 | Have more than 8 agents at once |
-| 0.2.6 | 13 January 2027 | Restart Brewser and your agent keeps its Space |
-| 0.2.7 | 16 January 2027 | Take-over on the phone gets better, and Stop works when a pop-up is open |
+| 0.2.6 | 13 January 2027 | Newer security fixes for the browser itself. Until you have it, keep your most important accounts out of Brewser |
+| 0.2.7 | 13 January 2027, delayed to 16 January 2027 | Restart Brewser and your agent keeps its Space. The security fixes go first |
+| 0.2.8 | 16 January 2027, delayed, no new date yet | Take-over on the phone gets better, and you can press Stop when a pop-up is open |
 
 There's a bit more about each one on [brewser.ai/roadmap](https://brewser.ai/roadmap).
 
